@@ -7,6 +7,7 @@ directly. The recorder is a callable so tests can collect calls in memory.
 from collections.abc import Callable
 from dataclasses import dataclass
 from decimal import Decimal
+from typing import Any
 
 import psycopg
 
@@ -68,8 +69,15 @@ class MeteredChat:
         self.user_id = user_id
         self.purpose = purpose
 
-    def complete(self, system: str, user: str, *, max_tokens: int | None = None) -> Completion:
-        result = self.inner.complete(system, user, max_tokens=max_tokens)
+    def complete(
+        self,
+        system: str,
+        user: str,
+        *,
+        max_tokens: int | None = None,
+        schema: dict[str, Any] | None = None,
+    ) -> Completion:
+        result = self.inner.complete(system, user, max_tokens=max_tokens, schema=schema)
         self._record(
             CallRecord(
                 user_id=self.user_id,

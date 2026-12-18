@@ -2,6 +2,29 @@
 
 Newest first. One entry per change: what changed and why.
 
+## 2026-12-18 — First real eval; fixes it pointed at
+
+- Run `20261218-173042-both-anthropic-claude-haiku-5-5` (Claude Haiku 5.5 answers, GPT-6.1 Terra judges): every threshold met — Recall@5
+  0.95, MRR 0.90, groundedness 0.96, correctness 0.92, honest refusal 1.00, p50 3.6 s, $0.0005 per
+  request. The no-RAG baseline refused all 60 questions. Stage 3 is accepted on this run.
+- The eval found two errors in our own data. POL-008 4.2 named account 6111 for transfer fees
+  while POL-012 v1 sent all fees to 6110 until 2026 — a contradiction the model spotted and
+  flagged (Q44); POL-008 now refers to POL-012. The reference answer of Q50 was wrong: POL-007 3.1
+  forbids paying ATM cash at the desk, so the model was right; Q50 is replaced by a boundary-date
+  question on POL-023.
+- Three replies were not valid JSON and code turned them into refusals (one answerable question
+  lost, two unanswerable ones counted as honest refusals by accident). Both providers are now
+  asked for structured output against a JSON schema, the parser tolerates raw line breaks, and the
+  raw reply is kept in the results when a format error still happens.
+- Prompt `answer-v2`: do not pull in rules from sources about other operations (Q10 added the
+  zero-balance rule for transit accounts to cash in transit) and do not comment on the sources.
+
+## 2026-12-18 — Eval runner stops on a dead provider
+
+- The first real run made 120 calls that all failed the same way (no credit on the Anthropic
+  account). Now one tiny call per model checks them before the run, and a run whose first five
+  questions all fail stops with the first error instead of writing an empty report.
+
 ## 2026-12-18 — Stage 3: RAG and the eval harness
 
 - `llm/`: one provider interface for OpenAI (Responses API) and Claude (Messages API), embeddings

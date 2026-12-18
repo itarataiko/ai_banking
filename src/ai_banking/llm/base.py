@@ -1,7 +1,7 @@
 """What the rest of the code sees of a model: text in, text out, tokens counted."""
 
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Protocol
 
 
 class LLMError(RuntimeError):
@@ -31,7 +31,16 @@ class ChatModel(Protocol):
     provider: str
     model: str
 
-    def complete(self, system: str, user: str, *, max_tokens: int | None = None) -> Completion: ...
+    def complete(
+        self,
+        system: str,
+        user: str,
+        *,
+        max_tokens: int | None = None,
+        schema: dict[str, Any] | None = None,
+    ) -> Completion:
+        """With `schema`, the provider is asked for JSON that matches it (structured output)."""
+        ...
 
 
 class Embedder(Protocol):

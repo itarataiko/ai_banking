@@ -14,8 +14,10 @@ from typing import Any
 from ai_banking.llm.base import ChatModel, Completion
 from ai_banking.rag.prompts import (
     ANGLE,
+    ANSWER_SCHEMA,
     ANSWER_SYSTEM,
     BASELINE_SYSTEM,
+    RERANK_SCHEMA,
     RERANK_SYSTEM,
     source_block,
 )
@@ -51,7 +53,8 @@ def parse_json(text: str) -> dict[str, Any] | None:
     if start < 0 or end <= start:
         return None
     try:
-        value = json.loads(text[start : end + 1])
+        # strict=False accepts raw line breaks inside strings, a common slip in model output.
+        value = json.loads(text[start : end + 1], strict=False)
     except json.JSONDecodeError:
         return None
     return value if isinstance(value, dict) else None
@@ -108,13 +111,17 @@ def _relabel(text: str, by_id: dict[str, Hit]) -> str:
 def answer(
     chat: ChatModel, question: str, as_of: date, hits: list[Hit]
 ) -> tuple[Draft, Completion]:
-    completion = chat.complete(ANSWER_SYSTEM, build_user_prompt(question, as_of, hits))
+    completion = chat.complete(
+        ANSWER_SYSTEM, build_user_prompt(question, as_of, hits), schema=ANSWER_SCHEMA
+    )
     return check_draft(completion.text, hits), completion
 
 
 def answer_without_sources(chat: ChatModel, question: str, as_of: date) -> tuple[Draft, Completion]:
     """The no-RAG baseline: the same model and format, no documents."""
-    completion = chat.complete(BASELINE_SYSTEM, build_user_prompt(question, as_of, None))
+    completion = chat.complete(
+        BASELINE_SYSTEM, build_user_prompt(question, as_of, None), schema=ANSWER_SCHEMA
+    )
     data = parse_json(completion.text)
     if data is None or not isinstance(data.get("answer"), str):
         return Draft(NOT_COVERED, (), True, "format_error", ()), completion
@@ -132,7 +139,10 @@ def rerank(
         for i, h in enumerate(hits, start=1)
     )
     completion = chat.complete(
-        RERANK_SYSTEM, f"<question>\n{question}\n</question>\n\n{passages}", max_tokens=200
+        RERANK_SYSTEM,
+        f"<question>\n{question}\n</question>\n\n{passages}",
+        max_tokens=200,
+        schema=RERANK_SCHEMA,
     )
     data = parse_json(completion.text) or {}
     by_id = {f"P{i}": h for i, h in enumerate(hits, start=1)}

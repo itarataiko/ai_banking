@@ -100,6 +100,8 @@ Add one line per mistake that cost time, so it is not repeated.
 
 - A rule written only in a policy and not in the register is invisible to the checker, so the
   agent's ground truth and the documents disagree. Every checkable rule goes in both places.
+- A run against a paid API must fail fast: check the provider first and stop on repeated
+  identical errors (the first real eval burned 120 calls on an empty balance).
 - Do not let the generator create cases that break a policy-only rule (for example an expense
   above UAH 200,000 without CFO approval): the checker cannot see them, so they would be unlabelled
   errors in the golden sets.

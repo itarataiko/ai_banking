@@ -6,7 +6,7 @@ posting rules and drafts corrections that the chief accountant must approve.
 
 This is a portfolio project. All documents, accounts and postings are synthetic.
 
-**Status:** stage 3 of 8 — RAG over the policies, with an evaluation harness. See [docs/BACKLOG.md](docs/BACKLOG.md).
+**Status:** stage 3 of 8 done — RAG over the policies, with an evaluation harness. Next: the agent. See [docs/BACKLOG.md](docs/BACKLOG.md).
 
 ## What it demonstrates
 
@@ -49,6 +49,21 @@ come from OpenAI for both.
 python -m ai_banking.evals.chunking            # pick the chunk size by retrieval metrics
 python -m ai_banking.evals.rag --mode both     # no-RAG baseline and RAG over 60 questions
 ```
+
+Latest accepted run, 60 questions, Claude Haiku 5.5 answering, GPT-6.1 Terra judging
+([report](evals/reports/20261218-173042-both-anthropic-claude-haiku-5-5/report.md)):
+
+| Metric | Threshold | No RAG | RAG |
+| --- | --- | --- | --- |
+| Recall@5 | ≥ 0.90 | — | 0.95 |
+| MRR | ≥ 0.75 | — | 0.90 |
+| Groundedness | ≥ 0.95 | — | 0.96 |
+| Correctness | ≥ 0.85 | 0.00 | 0.92 |
+| Honest refusal | ≥ 0.90 | 1.00 | 1.00 |
+| Latency p50 / p95 | ≤ 4 s / 10 s | 1.5 s / 1.9 s | 3.6 s / 5.7 s |
+| Cost per request | ≤ $0.02 | $0.0001 | $0.0005 |
+
+Without the policies the model refuses every question: BankB's rules are not in its training data.
 
 The report (`evals/reports/<run>/report.md`) gives Recall@5, MRR, groundedness, correctness,
 honest refusal, latency and cost against the thresholds in the spec. A different model is the

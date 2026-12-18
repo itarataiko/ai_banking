@@ -9,7 +9,34 @@ from ai_banking.rag.answer import parse_json
 from ai_banking.rag.prompts import source_block
 from ai_banking.rag.retrieve import Hit
 
-JUDGE_VERSION = "judge-v1"
+JUDGE_VERSION = "judge-v2"
+
+CORRECTNESS_SCHEMA: dict[str, object] = {
+    "type": "object",
+    "properties": {
+        "verdict": {"type": "string", "enum": ["correct", "incorrect"]},
+        "reason": {"type": "string"},
+    },
+    "required": ["verdict", "reason"],
+    "additionalProperties": False,
+}
+
+GROUNDEDNESS_SCHEMA: dict[str, object] = {
+    "type": "object",
+    "properties": {
+        "claims": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"claim": {"type": "string"}, "supported": {"type": "boolean"}},
+                "required": ["claim", "supported"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["claims"],
+    "additionalProperties": False,
+}
 
 CORRECTNESS_SYSTEM = """\
 You grade answers to questions about a bank's internal accounting policies against a reference \
@@ -57,7 +84,8 @@ def judge_correctness(
         f"<reference>\n{reference}\nKey facts: {'; '.join(facts) or 'none'}\n</reference>\n"
         f"<answer>\n{answer}\n</answer>"
     )
-    data = parse_json(judge.complete(CORRECTNESS_SYSTEM, user, max_tokens=200).text)
+    reply = judge.complete(CORRECTNESS_SYSTEM, user, max_tokens=200, schema=CORRECTNESS_SCHEMA)
+    data = parse_json(reply.text)
     if data is None or data.get("verdict") not in ("correct", "incorrect"):
         return Verdict(None, "unreadable judge reply")
     return Verdict(data["verdict"] == "correct", str(data.get("reason", "")))
@@ -77,7 +105,8 @@ def judge_groundedness(judge: ChatModel, sources: list[Hit], answer: str) -> Gro
         for i, h in enumerate(sources, start=1)
     )
     user = f"<sources>\n{blocks}\n</sources>\n<answer>\n{answer}\n</answer>"
-    data = parse_json(judge.complete(GROUNDEDNESS_SYSTEM, user, max_tokens=600).text)
+    reply = judge.complete(GROUNDEDNESS_SYSTEM, user, max_tokens=600, schema=GROUNDEDNESS_SCHEMA)
+    data = parse_json(reply.text)
     if data is None or not isinstance(data.get("claims"), list):
         return Grounding([], False)
     claims = [

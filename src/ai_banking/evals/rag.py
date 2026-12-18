@@ -13,8 +13,8 @@ import csv
 import json
 import random
 import subprocess
-from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
+from collections.abc import Callable, Sequence
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from decimal import Decimal
@@ -35,7 +35,7 @@ from ai_banking.evals.metrics import (
     recall_at_k,
     reciprocal_rank,
 )
-from ai_banking.llm.base import ChatModel
+from ai_banking.llm.base import ChatModel, LLMError
 from ai_banking.llm.factory import make_answer_model, make_embedder, make_judge
 from ai_banking.llm.metered import MeteredChat, Recorder, db_recorder
 from ai_banking.llm.pricing import cost_usd
@@ -47,6 +47,19 @@ from ai_banking.rag.service import RagService
 # "Today" for questions without a date, fixed so that runs on different days compare.
 EVAL_TODAY = date(2026, 12, 18)
 MODES = ("baseline", "rag")
+# Stop when this many questions fail before any succeeds: the cause is almost always the provider
+# (a key, a balance, a model name), and the remaining calls would fail the same way.
+ABORT_AFTER = 5
+
+
+class RunAborted(RuntimeError):
+    pass
+
+
+def preflight(models: Sequence[ChatModel]) -> None:
+    """One tiny call per model before the run, so a bad key or an empty balance stops it at once."""
+    for model in models:
+        model.complete("Reply with the word OK.", "ping", max_tokens=16)
 
 
 @dataclass(frozen=True)
@@ -139,6 +152,8 @@ def run_question(
                 "latency_ms": result.latency_ms,
                 "cost_usd": float(result.cost_usd),
             }
+            if draft.override == "format_error":
+                row["raw_reply"] = result.completions[-1].text[:2000]
         row["sources"] = [h.chunk_id for h in sources]
         row["candidates"] = [h.chunk_id for h in candidates]
         if q.answerable and mode != "baseline":
@@ -400,11 +415,24 @@ def run(
     results = {}
     for mode in modes:
         user_id = f"eval:{run_id}:{mode}"
+        by_index: dict[int, dict[str, Any]] = {}
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            futures = [
-                pool.submit(run_question, q, mode, service, judge, user_id) for q in questions
-            ]
-            rows = [f.result() for f in futures]
+            futures = {
+                pool.submit(run_question, q, mode, service, judge, user_id): i
+                for i, q in enumerate(questions)
+            }
+            for future in as_completed(futures):
+                row = future.result()
+                by_index[futures[future]] = row
+                failed = [r for r in by_index.values() if "error" in r]
+                if len(failed) >= ABORT_AFTER and len(failed) == len(by_index):
+                    for other in futures:
+                        other.cancel()
+                    raise RunAborted(
+                        f"{mode}: the first {len(failed)} questions failed; first error:"
+                        f" {failed[0]['error']}"
+                    )
+        rows = [by_index[i] for i in range(len(questions))]
         summary = summarize(rows, mode)
         progress(f"{mode}: " + ", ".join(f"{k}={v}" for k, v in summary.items() if v is not None))
         results[mode] = (rows, summary)
@@ -448,6 +476,11 @@ def main(argv: list[str] | None = None) -> None:
         else MeteredChat(make_judge(settings), record, f"eval:{run_id}", "eval_judge")
     )
     questions = select(load_questions(), args.limit)
+    try:
+        checks = [MeteredChat(service.chat, record, f"eval:{run_id}", "eval_preflight")]
+        preflight(checks + ([judge] if judge else []))
+    except LLMError as exc:
+        raise SystemExit(f"stopped before the run, a model does not answer: {exc}") from exc
     config = {
         "run_id": run_id,
         "questions": f"{len(questions)} of 60 (evals/golden/questions.jsonl)",
@@ -461,7 +494,10 @@ def main(argv: list[str] | None = None) -> None:
         "today for undated questions": EVAL_TODAY.isoformat(),
         "commit": git_commit(),
     }
-    results = run(modes, questions, service, judge, run_id=run_id, workers=args.workers)
+    try:
+        results = run(modes, questions, service, judge, run_id=run_id, workers=args.workers)
+    except RunAborted as exc:
+        raise SystemExit(f"stopped: {exc}") from exc
     report = write_report(args.out / run_id, config, results)
     print(f"report: {report}")
 

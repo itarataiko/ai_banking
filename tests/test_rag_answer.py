@@ -56,6 +56,19 @@ def test_an_unreadable_reply_becomes_a_refusal() -> None:
     assert draft.refused and draft.override == "format_error"
 
 
+def test_a_raw_line_break_inside_the_answer_is_tolerated() -> None:
+    raw = '{"answer": "Debit 1001,\ncredit 2625 [S1].", "citations": ["S1"], "refused": false}'
+    draft = check_draft(raw, HITS)
+    assert not draft.refused and draft.override is None
+
+
+def test_the_answer_model_is_asked_for_structured_output() -> None:
+    chat = FakeChat(lambda s, u: reply("Yes [S1].", ["S1"]))
+    answer(chat, "Is 3739 used?", date(2026, 8, 3), HITS)
+    schema = chat.schemas[0]
+    assert schema is not None and schema["required"] == ["answer", "citations", "refused"]
+
+
 def test_json_inside_a_code_fence_is_read() -> None:
     raw = "```json\n" + reply("Yes [S1].", ["S1"]) + "\n```"
     assert not check_draft(raw, HITS).refused

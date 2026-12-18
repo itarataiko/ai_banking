@@ -20,9 +20,26 @@ class OpenAIChat:
         self._effort = reasoning_effort
         self._max_tokens = max_tokens
 
-    def complete(self, system: str, user: str, *, max_tokens: int | None = None) -> Completion:
+    def complete(
+        self,
+        system: str,
+        user: str,
+        *,
+        max_tokens: int | None = None,
+        schema: dict[str, Any] | None = None,
+    ) -> Completion:
         started = time.perf_counter()
         try:
+            extra: dict[str, Any] = {}
+            if schema is not None:
+                extra["text"] = {
+                    "format": {
+                        "type": "json_schema",
+                        "name": "reply",
+                        "schema": schema,
+                        "strict": True,
+                    }
+                }
             response = self._client.responses.create(
                 model=self.model,
                 instructions=system,
@@ -30,6 +47,7 @@ class OpenAIChat:
                 reasoning={"effort": self._effort},
                 # Reasoning tokens count as output, so leave room for them.
                 max_output_tokens=(max_tokens or self._max_tokens) * 4,
+                **extra,
             )
         except Exception as exc:  # the SDK raises many types; callers need one
             raise LLMError(f"OpenAI call failed: {type(exc).__name__}: {exc}") from exc
@@ -54,14 +72,25 @@ class AnthropicChat:
         self._client = Anthropic(api_key=api_key, timeout=timeout_s, max_retries=2)
         self._max_tokens = max_tokens
 
-    def complete(self, system: str, user: str, *, max_tokens: int | None = None) -> Completion:
+    def complete(
+        self,
+        system: str,
+        user: str,
+        *,
+        max_tokens: int | None = None,
+        schema: dict[str, Any] | None = None,
+    ) -> Completion:
         started = time.perf_counter()
         try:
+            extra: dict[str, Any] = {}
+            if schema is not None:
+                extra["output_config"] = {"format": {"type": "json_schema", "schema": schema}}
             response = self._client.messages.create(
                 model=self.model,
                 max_tokens=max_tokens or self._max_tokens,
                 system=system,
                 messages=[{"role": "user", "content": user}],
+                **extra,
             )
         except Exception as exc:
             raise LLMError(f"Anthropic call failed: {type(exc).__name__}: {exc}") from exc

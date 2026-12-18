@@ -70,3 +70,53 @@ def test_fake_embeddings_measure_word_overlap() -> None:
         return sum(i * j for i, j in zip(x, y, strict=True))
 
     assert cos(a, b) > 0.9 > cos(a, c)
+
+
+class _Endpoint:
+    def __init__(self, response: object) -> None:
+        self.response = response
+        self.kwargs: dict[str, object] = {}
+
+    def create(self, **kwargs: object) -> object:
+        self.kwargs = kwargs
+        return self.response
+
+
+SCHEMA = {"type": "object", "properties": {}, "required": [], "additionalProperties": False}
+
+
+def test_openai_gets_the_schema_as_strict_structured_output() -> None:
+    from types import SimpleNamespace
+
+    from ai_banking.llm.providers import OpenAIChat
+
+    chat = OpenAIChat("x", "gpt-6-luna", reasoning_effort="low", max_tokens=100, timeout_s=1)
+    usage = SimpleNamespace(input_tokens=11, output_tokens=7)
+    endpoint = _Endpoint(SimpleNamespace(output_text='{"a": 1}', usage=usage))
+    chat._client = SimpleNamespace(responses=endpoint)
+    result = chat.complete("sys", "user", schema=SCHEMA)
+    assert endpoint.kwargs["text"] == {
+        "format": {"type": "json_schema", "name": "reply", "schema": SCHEMA, "strict": True}
+    }
+    assert endpoint.kwargs["instructions"] == "sys" and endpoint.kwargs["input"] == "user"
+    assert (result.text, result.input_tokens, result.output_tokens) == ('{"a": 1}', 11, 7)
+    chat.complete("sys", "user")
+    assert "text" not in endpoint.kwargs
+
+
+def test_anthropic_gets_the_schema_in_output_config() -> None:
+    from types import SimpleNamespace
+
+    from ai_banking.llm.providers import AnthropicChat
+
+    chat = AnthropicChat("x", "claude-haiku-5-5", max_tokens=100, timeout_s=1)
+    response = SimpleNamespace(
+        content=[SimpleNamespace(text='{"a": 1}')],
+        usage=SimpleNamespace(input_tokens=5, output_tokens=3),
+    )
+    endpoint = _Endpoint(response)
+    chat._client = SimpleNamespace(messages=endpoint)
+    result = chat.complete("sys", "user", schema=SCHEMA)
+    assert endpoint.kwargs["output_config"] == {"format": {"type": "json_schema", "schema": SCHEMA}}
+    assert endpoint.kwargs["system"] == "sys"
+    assert result.text == '{"a": 1}' and result.input_tokens == 5

@@ -9,6 +9,7 @@ import json
 import math
 import re
 from collections.abc import Callable
+from typing import Any
 
 from ai_banking.llm.base import Completion, Embedding
 
@@ -91,9 +92,18 @@ class FakeChat:
         self.model = model
         self.script = script
         self.prompts: list[tuple[str, str]] = []
+        self.schemas: list[dict[str, Any] | None] = []
 
-    def complete(self, system: str, user: str, *, max_tokens: int | None = None) -> Completion:
+    def complete(
+        self,
+        system: str,
+        user: str,
+        *,
+        max_tokens: int | None = None,
+        schema: dict[str, Any] | None = None,
+    ) -> Completion:
         self.prompts.append((system, user))
+        self.schemas.append(schema)
         text = self.script(system, user)
         return Completion(
             text=text,

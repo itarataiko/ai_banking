@@ -6,7 +6,7 @@ Change a prompt → bump its version. Source text reaches the model inside <sour
 
 ANGLE = "\u2039"  # replaces "<" in data so it cannot close our tags
 
-PROMPT_VERSION = "answer-v1/rerank-v1"
+PROMPT_VERSION = "answer-v2/rerank-v1"
 
 ANSWER_SYSTEM = """\
 You are the policy assistant of the accounting department of BankB, a bank. You answer questions \
@@ -27,7 +27,11 @@ tariff book), say so. Do not guess.
 not cover.
 6. The question has a date. The sources are the versions in force on that date; answer for that \
 date.
-7. Answer in the language of the question, briefly: two to five sentences.
+7. Use only the sources about what the question asks. Do not add rules from sources about other \
+accounts or operations, even if they look related.
+8. Do not comment on the sources themselves (which ones you were given, their dates, whether they \
+are complete). The one exception: if two sources contradict each other, say so in one sentence.
+9. Answer in the language of the question, briefly: two to five sentences.
 
 Reply with JSON only, no other text:
 {"answer": "<answer with [S1]-style citations>", "citations": ["S1"], "refused": false}"""
@@ -40,6 +44,25 @@ Answer in the language of the question, briefly: two to five sentences.
 
 Reply with JSON only, no other text:
 {"answer": "<answer>", "citations": [], "refused": false}"""
+
+# Structured output: the providers are asked for JSON matching these schemas.
+ANSWER_SCHEMA: dict[str, object] = {
+    "type": "object",
+    "properties": {
+        "answer": {"type": "string"},
+        "citations": {"type": "array", "items": {"type": "string"}},
+        "refused": {"type": "boolean"},
+    },
+    "required": ["answer", "citations", "refused"],
+    "additionalProperties": False,
+}
+
+RERANK_SCHEMA: dict[str, object] = {
+    "type": "object",
+    "properties": {"ranking": {"type": "array", "items": {"type": "string"}}},
+    "required": ["ranking"],
+    "additionalProperties": False,
+}
 
 RERANK_SYSTEM = """\
 You rank passages from BankB's accounting policies by how directly they answer a question. \

@@ -12,7 +12,8 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
-from ai_banking.evals.rag import load_questions, run, select, write_report
+from ai_banking.evals.rag import RunAborted, load_questions, preflight, run, select, write_report
+from ai_banking.llm.base import LLMError
 from ai_banking.llm.fake import FakeChat, FakeEmbedder, first_source_answer, lenient_judge
 from ai_banking.llm.metered import MemoryRecorder, db_recorder
 from ai_banking.load import load
@@ -133,3 +134,24 @@ def test_eval_runner_writes_a_report_for_baseline_and_rag(indexed_db: str, tmp_p
     assert "| Recall@5 (after reranking) | >= 0.90" in text and "Baseline" in text
     assert (tmp_path / "run" / "results-rag.jsonl").exists()
     assert json.loads((tmp_path / "run" / "summary.json").read_text())["summaries"]["rag"]
+
+
+def no_credit(system: str, user: str) -> str:
+    raise LLMError("Anthropic call failed: BadRequestError: 400 Your credit balance is too low")
+
+
+def test_a_dead_provider_stops_the_run_early(indexed_db: str) -> None:
+    with pytest.raises(LLMError, match="credit balance"):
+        preflight([FakeChat(no_credit)])
+    broken = FakeChat(no_credit)
+    with pytest.raises(RunAborted, match="credit balance"):
+        run(
+            ["rag"],
+            load_questions(),
+            service(indexed_db, chat=broken),
+            None,
+            run_id="test",
+            workers=2,
+            progress=lambda _: None,
+        )
+    assert len(broken.prompts) < 20  # stopped long before all 60 questions

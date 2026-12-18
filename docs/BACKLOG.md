@@ -14,8 +14,7 @@ Stages from the spec. A stage is done only when its acceptance criterion holds.
    refusals, eval runs.
    - Accept: the report shows a no-RAG baseline and the RAG run; Recall@5, groundedness and
      refusal accuracy meet their thresholds.
-   - Built and tested on fakes; acceptance waits for the first run with real keys
-     (`python -m ai_banking.evals.rag --mode both`), whose report is committed to evals/reports.
+   - Accepted on run `20261218-173042-both-anthropic-claude-haiku-5-5` (evals/reports): every threshold met, baseline included.
    - Recall@5 counts the share of cited clauses found (stricter than "at least one", which the
      report also shows as hit@5).
 4. **Agent** — LangGraph, tools, mock core banking service, chief-accountant approval, MCP server.
