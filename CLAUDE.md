@@ -46,8 +46,13 @@ src/ai_banking/   the API (FastAPI): main.py builds the app, one module per area
   load.py         loads generated data into PostgreSQL (python -m ai_banking.load)
   ledger/         chart of accounts, posting rules register, the deterministic posting checker
   datagen/        the seeded generator: customers, postings, planted errors, PDFs, golden sets
+  llm/            the provider interface: OpenAI, Claude, fakes; prices; metering to model_calls
+  privacy.py      masking of IBANs, phones and tax numbers before any model call
+  rag/            parse, chunk, ingest, hybrid search, rerank, answer with checked citations; /ask
+  evals/          eval runners (python -m ai_banking.evals.rag, .chunking) and the judge
 data/             sources: chart_of_accounts.csv, posting_rules.toml, policies/*.md
 evals/golden/     labelled questions, agent tasks, attacks and ground truth (never in the DB)
+evals/reports/    eval reports; commit the ones a stage is accepted on
 tests/            pytest; tests marked `integration` need TEST_DATABASE_URL
 db/migrations/    numbered SQL migrations
 docs/             BACKLOG.md (stages), CHANGELOG.md (what changed and why)
@@ -55,7 +60,14 @@ build/            generated data (git-ignored)
 ```
 
 Later stages add: `web/` (React + TypeScript), `core_banking/` (the mock core banking service),
-the eval runner in `evals/`, `infra/` (Terraform for AWS).
+`infra/` (Terraform for AWS).
+
+## Model rules
+
+- Nothing calls an SDK directly: build models with `llm/factory.py` and wrap them in
+  `MeteredChat` / `MeteredEmbedder`. A model without a price in `llm/pricing.py` refuses to start.
+- A prompt change bumps `PROMPT_VERSION` in `rag/prompts.py`; reports record it.
+- Tests never call a real model: use `FakeChat` and `FakeEmbedder`.
 
 ## Data rules
 

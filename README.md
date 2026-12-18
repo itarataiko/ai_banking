@@ -6,7 +6,7 @@ posting rules and drafts corrections that the chief accountant must approve.
 
 This is a portfolio project. All documents, accounts and postings are synthetic.
 
-**Status:** stage 2 of 8 — synthetic data and golden sets. See [docs/BACKLOG.md](docs/BACKLOG.md).
+**Status:** stage 3 of 8 — RAG over the policies, with an evaluation harness. See [docs/BACKLOG.md](docs/BACKLOG.md).
 
 ## What it demonstrates
 
@@ -20,11 +20,39 @@ This is a portfolio project. All documents, accounts and postings are synthetic.
 
 ## Quick start
 
+Put `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` in `.env` (see `.env.example`), then:
+
 ```bash
 docker compose up --build                       # PostgreSQL, migrations, API
-curl localhost:8000/health
-docker compose --profile seed run --rm seed     # generate BankB's data and load it
+docker compose --profile seed run --rm seed     # generate the data, load it, build the index
+curl -X POST localhost:8000/ask -H 'Content-Type: application/json' -H 'X-User-Id: demo' \
+  -d '{"question": "May a transfer go straight from 2620 to 1200?"}'
 ```
+
+## How a question is answered
+
+1. Personal data in the question (IBAN, phone, tax number) is replaced with labels.
+2. Hybrid search over the policy clauses in force on the question's date: pgvector similarity and
+   PostgreSQL full-text search (account numbers), fused by reciprocal rank; then a cheap model
+   reranks the 20 candidates and the top 5 go on.
+3. The answer model gets the clauses as data inside `<source>` tags and must cite them.
+4. Code checks the citations: one that points at no source is dropped, and an answer left without
+   a valid citation becomes "the policies do not cover this".
+5. Every model call is metered per user in `model_calls`: tokens, cost, latency.
+
+The answer model is a setting: Claude (`claude-haiku-5-5`) or OpenAI (`gpt-6-luna`); embeddings
+come from OpenAI for both.
+
+## Evaluation
+
+```bash
+python -m ai_banking.evals.chunking            # pick the chunk size by retrieval metrics
+python -m ai_banking.evals.rag --mode both     # no-RAG baseline and RAG over 60 questions
+```
+
+The report (`evals/reports/<run>/report.md`) gives Recall@5, MRR, groundedness, correctness,
+honest refusal, latency and cost against the thresholds in the spec. A different model is the
+judge, and `judge_review.csv` holds a 10% sample of its verdicts for a person to check.
 
 ## The data
 
@@ -53,4 +81,9 @@ Integration tests need PostgreSQL with pgvector: start `docker compose up db` an
 python -m ai_banking.datagen --seed 42     # build/ and evals/golden/
 python -m ai_banking.migrate               # uses DATABASE_URL
 python -m ai_banking.load                  # refuses to overwrite data unless --replace
+python -m ai_banking.rag.ingest            # the search index (OpenAI embeddings)
 ```
+
+Without keys, everything runs on fakes: `LLM_PROVIDER=fake LLM_MODEL=fake-chat
+EMBEDDING_PROVIDER=fake JUDGE_PROVIDER=fake JUDGE_MODEL=fake-judge`. CI does this to check the
+whole chain; the numbers it prints say nothing about quality.

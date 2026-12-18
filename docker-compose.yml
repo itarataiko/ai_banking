@@ -25,7 +25,9 @@ services:
       db:
         condition: service_healthy
 
-  # Generates the synthetic data and loads it: docker compose --profile seed run --rm seed
+  # Generates the data, loads it and builds the search index (needs OPENAI_API_KEY for
+  # embeddings, or EMBEDDING_PROVIDER=fake for an offline smoke test):
+  #   docker compose --profile seed run --rm seed
   seed:
     build: .
     profiles: ["seed"]
@@ -35,9 +37,15 @@ services:
       - >-
         python -m ai_banking.datagen --seed 42 --out /tmp/build --golden /tmp/golden
         && python -m ai_banking.load --data /tmp/build $${LOAD_ARGS:-}
+        && python -m ai_banking.rag.ingest --data /tmp/build
     environment:
       DATABASE_URL: postgresql://ai_banking:${POSTGRES_PASSWORD:-ai_banking}@db:5432/ai_banking
       LOAD_ARGS: ${LOAD_ARGS:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+      LLM_MODEL: ${LLM_MODEL:-claude-haiku-5-5}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-openai}
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -46,6 +54,11 @@ services:
     build: .
     environment:
       DATABASE_URL: postgresql://ai_banking:${POSTGRES_PASSWORD:-ai_banking}@db:5432/ai_banking
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+      LLM_MODEL: ${LLM_MODEL:-claude-haiku-5-5}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-openai}
     ports:
       - "8000:8000"
     depends_on:

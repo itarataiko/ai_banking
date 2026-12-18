@@ -42,11 +42,29 @@ jobs:
         run: mypy
       - name: Tests
         run: pytest -v
+      - name: Offline eval smoke test (fake models, no keys)
+        env:
+          DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
+          LLM_PROVIDER: fake
+          LLM_MODEL: fake-chat
+          EMBEDDING_PROVIDER: fake
+          JUDGE_PROVIDER: fake
+          JUDGE_MODEL: fake-judge
+        run: |
+          python -m ai_banking.datagen --out build --golden /tmp/golden
+          python -m ai_banking.load --replace
+          python -m ai_banking.rag.ingest
+          python -m ai_banking.evals.rag --mode both --limit 12 --out /tmp/reports
 
   # The whole stack as a developer runs it: build, migrate, seed, serve.
   compose:
     runs-on: ubuntu-latest
     needs: test
+    # Fake models: the stack is checked end to end without keys or spend.
+    env:
+      LLM_PROVIDER: fake
+      LLM_MODEL: fake-chat
+      EMBEDDING_PROVIDER: fake
     steps:
       - uses: actions/checkout@v4
       - name: Build and start
@@ -65,6 +83,12 @@ jobs:
           docker compose exec -T db psql -U ai_banking -d ai_banking -v ON_ERROR_STOP=1 \
             -c "SELECT count(*) AS postings FROM postings" \
             -c "SELECT count(*) AS documents FROM documents"
+      - name: Ask a question
+        run: |
+          curl --fail --silent -X POST localhost:8000/ask \
+            -H 'Content-Type: application/json' -H 'X-User-Id: ci' \
+            -d '{"question": "How is a cash deposit to a card account recorded?"}' \
+            | python -c "import json, sys; r = json.load(sys.stdin); print(r); assert r['citations']"
       - name: Logs
         if: failure()
         run: docker compose logs

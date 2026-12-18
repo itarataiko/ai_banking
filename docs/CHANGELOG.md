@@ -2,6 +2,28 @@
 
 Newest first. One entry per change: what changed and why.
 
+## 2026-12-18 — Stage 3: RAG and the eval harness
+
+- `llm/`: one provider interface for OpenAI (Responses API) and Claude (Messages API), embeddings
+  from OpenAI for both, fakes for tests. Every call goes through `MeteredChat` /
+  `MeteredEmbedder` and lands in `model_calls` with user, purpose, tokens, cost and latency.
+  Prices live in one table; a model without a price refuses to start.
+- `rag/`: Markdown and PDF policies parse into the same numbered clauses (a test compares all eight
+  PDFs with their sources); chunks are windows of clauses with overlap; pgvector (HNSW) plus
+  PostgreSQL full-text, fused by reciprocal rank, filtered to the versions in force on the
+  question's date, then reranked by the answer model. Answers cite `[S1]`-style sources; code
+  drops citations to nothing and turns uncited answers into "the policies do not cover this".
+- `privacy.py`: IBANs, phones and tax numbers are masked before any model call and restored in the
+  answer. Names come in stage 5 with the customer list.
+- `POST /ask` with `X-User-Id` until sign-in arrives in stage 5.
+- `evals/`: the 60 questions in two modes (no-RAG baseline and RAG): Recall@5, MRR, hit@5,
+  groundedness and correctness by a judge that must be a different model, honest and false
+  refusals, key-fact recall, citation accuracy, latency, cost; a 10% judge sample for a person to
+  check. `evals.chunking` picks the smallest chunk size that meets the Recall@5 threshold.
+- CI runs the whole chain on fake models (no keys, no spend) and asks the containerised API a
+  question; `eval.yml` runs the real models when the repository has the keys.
+- Migration `0003_rag.sql`: `chunks` and `model_calls`. `load --replace` also clears the index.
+
 ## 2026-12-18 — Stage 2: data and golden sets
 
 - `data/`: a fictional chart of accounts on the Ukrainian pattern (89 balance accounts), the

@@ -34,6 +34,8 @@ TABLES = (
     "postings",
     "documents",
 )
+# Tables built from the loaded data; --replace clears them too.
+DEPENDENT = ("chunks",)
 NULLABLE_IN_POSTINGS = {
     "document_number",
     "payment_purpose",
@@ -78,6 +80,11 @@ def _copy(
     return n
 
 
+def _exists(cur: psycopg.Cursor[tuple[object, ...]], table: str) -> bool:
+    row = cur.execute("SELECT to_regclass(%s) IS NOT NULL", (table,)).fetchone()
+    return bool(row and row[0])
+
+
 def load(database_url: str, data_dir: Path, *, replace: bool = False) -> dict[str, int]:
     if not (data_dir / "postings.csv").exists():
         raise LoadError(f"{data_dir} has no postings.csv; run `python -m ai_banking.datagen` first")
@@ -96,8 +103,12 @@ def load(database_url: str, data_dir: Path, *, replace: bool = False) -> dict[st
         if filled and not replace:
             raise LoadError(f"tables already hold data: {', '.join(filled)}; pass --replace")
         if filled:
+            # The search index (stage 3) points at documents; it is rebuilt from them anyway.
+            dependent = [t for t in DEPENDENT if _exists(cur, t)]
             cur.execute(
-                sql.SQL("TRUNCATE {}").format(sql.SQL(", ").join(map(sql.Identifier, TABLES)))
+                sql.SQL("TRUNCATE {}").format(
+                    sql.SQL(", ").join(map(sql.Identifier, (*TABLES, *dependent)))
+                )
             )
 
         header, rows = _csv_rows(data_dir / "branches.csv")
@@ -166,6 +177,8 @@ def main(argv: list[str] | None = None) -> None:
     counts = load(args.database_url or get_settings().database_url, args.data, replace=args.replace)
     for table, n in counts.items():
         print(f"{table:24} {n:>7}")
+    if args.replace:
+        print("the search index was cleared; rebuild it: python -m ai_banking.rag.ingest")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,68 @@
+name: Eval
+
+# Runs the golden questions against the real models. Needs the repository secrets
+# OPENAI_API_KEY and ANTHROPIC_API_KEY; without them the job says so and stops.
+# Pull requests get a quick stratified subset; the nightly run and manual runs use all 60.
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"
+
+jobs:
+  rag:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: ai_banking
+          POSTGRES_PASSWORD: ai_banking
+          POSTGRES_DB: ai_banking
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ai_banking -d ai_banking"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://ai_banking:ai_banking@localhost:5432/ai_banking
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Check the keys
+        id: keys
+        run: |
+          if [ -z "$OPENAI_API_KEY" ] || [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::notice::OPENAI_API_KEY or ANTHROPIC_API_KEY is not set; skipping the eval"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.keys.outputs.skip != 'true'
+      - uses: actions/setup-python@v5
+        if: steps.keys.outputs.skip != 'true'
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Prepare data and index
+        if: steps.keys.outputs.skip != 'true'
+        run: |
+          pip install -e .
+          python -m ai_banking.migrate
+          python -m ai_banking.datagen --out build --golden /tmp/golden
+          python -m ai_banking.load
+          python -m ai_banking.rag.ingest
+      - name: Evaluate
+        if: steps.keys.outputs.skip != 'true'
+        run: |
+          LIMIT=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then LIMIT="--limit 12"; fi
+          python -m ai_banking.evals.rag --mode both $LIMIT
+          cat evals/reports/*/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: steps.keys.outputs.skip != 'true'
+        with:
+          name: eval-report
+          path: evals/reports/

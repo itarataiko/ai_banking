@@ -1,17 +1,12 @@
 """Migrations and loading against a real PostgreSQL. Each test module gets a fresh database."""
 
-import os
 import shutil
-import uuid
-from collections.abc import Iterator
 from pathlib import Path
 
 import psycopg
 import pytest
-from psycopg import sql
-from psycopg.conninfo import make_conninfo
 
-from ai_banking.datagen.build import POSTING_COLUMNS, build
+from ai_banking.datagen.build import POSTING_COLUMNS
 from ai_banking.ledger.check import check_posting
 from ai_banking.ledger.rules import load_register
 from ai_banking.ledger.store import fetch_postings
@@ -21,33 +16,9 @@ from ai_banking.paths import MIGRATIONS_DIR
 
 pytestmark = pytest.mark.integration
 
-ADMIN_URL = os.environ.get("TEST_DATABASE_URL")
-if not ADMIN_URL:
-    pytest.skip("TEST_DATABASE_URL is not set", allow_module_level=True)
-
-
-@pytest.fixture
-def fresh_db() -> Iterator[str]:
-    assert ADMIN_URL
-    name = f"ai_banking_test_{uuid.uuid4().hex[:8]}"
-    with psycopg.connect(ADMIN_URL, autocommit=True) as conn:
-        conn.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
-    try:
-        yield make_conninfo(ADMIN_URL, dbname=name)
-    finally:
-        with psycopg.connect(ADMIN_URL, autocommit=True) as conn:
-            conn.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(name)))
-
-
-@pytest.fixture(scope="module")
-def data_dir(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    root = tmp_path_factory.mktemp("data")
-    build(42, root / "out", root / "golden")
-    return root / "out"
-
 
 def test_migrations_apply_once(fresh_db: str) -> None:
-    assert migrate(fresh_db) == ["0001_pgvector", "0002_ledger"]
+    assert migrate(fresh_db) == ["0001_pgvector", "0002_ledger", "0003_rag"]
     assert migrate(fresh_db) == []
 
 

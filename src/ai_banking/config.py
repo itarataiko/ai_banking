@@ -1,8 +1,12 @@
 """Settings from the environment (and `.env` locally). Secrets never live in code."""
 
 from functools import lru_cache
+from typing import Literal
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+Provider = Literal["openai", "anthropic", "fake"]
 
 
 class Settings(BaseSettings):
@@ -11,6 +15,32 @@ class Settings(BaseSettings):
     database_url: str = "postgresql://ai_banking:ai_banking@localhost:5432/ai_banking"
     # /health must answer quickly even when the database is down; libpq's minimum is 2 s.
     db_connect_timeout_s: int = 2
+
+    # Keys come from the environment only. None means the provider is not configured.
+    openai_api_key: SecretStr | None = None
+    anthropic_api_key: SecretStr | None = None
+
+    # The model that answers. "fake" is for tests and offline demos.
+    llm_provider: Provider = "anthropic"
+    llm_model: str = "claude-haiku-5-5"
+    # OpenAI reasoning models think before answering; "low" keeps latency down for RAG.
+    openai_reasoning_effort: str = "low"
+    llm_max_output_tokens: int = 800
+    llm_timeout_s: float = 30.0
+
+    # Embeddings are shared by both chat providers (a decision in the spec).
+    embedding_provider: Provider = "openai"
+    embedding_model: str = "text-embedding-3-small"
+    embedding_dimensions: int = 1536  # must match vector(1536) in db/migrations/0003_rag.sql
+
+    # Retrieval: candidates from each search, how many go to the model, and the reranker.
+    rag_candidates: int = 20
+    rag_top_k: int = 5
+    rag_reranker: Literal["llm", "none"] = "llm"
+
+    # The judge in evaluations must be a different model from the one that answers.
+    judge_provider: Provider = "openai"
+    judge_model: str = "gpt-6.1-terra"
 
 
 @lru_cache
