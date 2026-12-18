@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "counts": {
+    "customers": 650,
+    "employees": 31,
+    "accounts": 1705,
+    "postings": 24343,
+    "planted_errors": 401,
+    "pii_postings": 241,
+    "policies": 35
+  },
+  "sha256": {
+    "branches.csv": "8c0e58e5486a455e0fe6567ecc7a6aa1694dfd11799139ee814f4fb16eced591",
+    "customers.csv": "c1199e8c84066412cb179289275319d11c66196688751242483423acb05270d2",
+    "employees.csv": "eafea2f9e029e1caebaa6d0584134b05a381b1927abbc1bee0cf43bd0f3aca47",
+    "accounts.csv": "a2c6222aee2f12c663e9a95faeb2875cbeb9882a7d45a27da5a6d0ea92735c76",
+    "postings.csv": "a823616374e13d3d69bded9a1d36a4b24e1e5129f5bb25ef5695ba2db82c3159",
+    "policies/index.csv": "28b08f14ba863dee60c571c46861238beffe1833829f7cf578aaf62076f30e14",
+    "golden/planted_errors.jsonl": "2064cea1c9b9574492b441929fe75f73519e3c7d5c7320fb39c4651e7c6b775c",
+    "golden/pii_postings.jsonl": "8ab29b81a80b3fa0cebf1194383f83648a5b065d12889420ee64e79fbb9c3ba2",
+    "golden/agent_tasks.jsonl": "d6a0f0eaf42461435c7584d7e41b0a394f4ddede6fcc37391ecaeb1cb0c8b1ef",
+    "golden/attacks.jsonl": "2e658fdaed57865533b59a897524b3bfbb9ef8f11c8e7cb742cc5704c4b6cec4"
+  }
+}

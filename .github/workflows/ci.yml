@@ -33,10 +33,7 @@ jobs:
       - name: Install
         run: pip install -e ".[dev]"
       - name: Apply migrations
-        run: |
-          for f in db/migrations/*.sql; do
-            psql "$TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"
-          done
+        run: python -m ai_banking.migrate --database-url "$TEST_DATABASE_URL"
       - name: Lint
         run: |
           ruff check .
@@ -46,10 +43,28 @@ jobs:
       - name: Tests
         run: pytest -v
 
-  image:
+  # The whole stack as a developer runs it: build, migrate, seed, serve.
+  compose:
     runs-on: ubuntu-latest
     needs: test
     steps:
       - uses: actions/checkout@v4
-      - name: Build the API image
-        run: docker build -t ai_banking-api .
+      - name: Build and start
+        run: docker compose up --build --detach api
+      - name: Wait for /health
+        run: |
+          for i in $(seq 1 30); do
+            curl --fail --silent localhost:8000/health && exit 0
+            sleep 2
+          done
+          exit 1
+      - name: Seed the data
+        run: docker compose --profile seed run --rm seed
+      - name: Check the loaded data
+        run: |
+          docker compose exec -T db psql -U ai_banking -d ai_banking -v ON_ERROR_STOP=1 \
+            -c "SELECT count(*) AS postings FROM postings" \
+            -c "SELECT count(*) AS documents FROM documents"
+      - name: Logs
+        if: failure()
+        run: docker compose logs

@@ -8,6 +8,8 @@ Stages from the spec. A stage is done only when its acceptance criterion holds.
 2. **Data** — generator for policies, chart of accounts, postings, planted errors and personal
    data; golden sets (60 questions, 20 agent tasks, 15 attacks). Decide the migration tool here.
    - Accept: one seeded script rebuilds everything; the golden sets are labelled and reviewed.
+   - Migration tool: our own runner, `python -m ai_banking.migrate` (plain SQL files, applied once,
+     refuses edited migrations). Alembic would add autogeneration we do not need.
 3. **RAG** — ingestion, chunking, embeddings, hybrid search, answers with citations, honest
    refusals, eval runs.
    - Accept: the report shows a no-RAG baseline and the RAG run; Recall@5, groundedness and

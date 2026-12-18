@@ -1,0 +1,392 @@
+# The posting rules register of BankB (synthetic): which debit/credit pairs each operation may use,
+# which document fields it needs, and the approval limits. POL-003 says this register is the
+# source of allowed correspondences; the operation policies describe the same rules in words.
+#
+# The stage 4 checker reads this file; the generator plants errors against it.
+
+base_currency = "UAH"
+
+# Synthetic official rates for converting limits (UAH per unit), fixed for the generated quarter.
+[fx_rates]
+USD = 41.50
+EUR = 45.20
+
+# --- cash -------------------------------------------------------------------------------------
+
+[[operations]]
+code = "cash_deposit_individual"
+family = "cash"
+debit = ["1001"]
+credit = ["2620", "2625"]
+required = ["document_number"]
+policy = "POL-004"
+
+[[operations]]
+code = "cash_deposit_business"
+family = "cash"
+debit = ["1001"]
+credit = ["2600"]
+required = ["document_number", "payment_purpose"]
+policy = "POL-004"
+
+[[operations]]
+code = "cash_withdrawal_individual"
+family = "cash"
+debit = ["2620", "2625"]
+credit = ["1001"]
+required = ["document_number"]
+policy = "POL-005"
+
+[[operations]]
+code = "cash_withdrawal_business"
+family = "cash"
+debit = ["2600"]
+credit = ["1001"]
+required = ["document_number", "payment_purpose"]
+policy = "POL-005"
+
+[[operations]]
+code = "atm_replenishment"
+family = "cash"
+debit = ["1002"]
+credit = ["1001"]
+required = ["document_number"]
+policy = "POL-007"
+
+[[operations]]
+code = "atm_unloading"
+family = "cash"
+debit = ["1001"]
+credit = ["1002"]
+required = ["document_number"]
+policy = "POL-007"
+
+[[operations]]
+code = "cash_to_collection"
+family = "cash"
+debit = ["1003"]
+credit = ["1001"]
+required = ["document_number"]
+policy = "POL-006"
+
+[[operations]]
+code = "cash_to_branch"
+family = "cash"
+debit = ["1007"]
+credit = ["1001"]
+required = ["document_number"]
+policy = "POL-006"
+
+[[operations]]
+code = "cash_from_branch"
+family = "cash"
+debit = ["1001"]
+credit = ["1007"]
+required = ["document_number"]
+policy = "POL-006"
+
+# --- transfers --------------------------------------------------------------------------------
+
+[[operations]]
+code = "transfer_out_individual"
+family = "transfers"
+debit = ["2620"]
+credit = ["3739"]
+required = ["document_number", "payment_purpose", "counterparty_name", "counterparty_iban"]
+policy = "POL-008"
+
+[[operations]]
+code = "transfer_out_business"
+family = "transfers"
+debit = ["2600"]
+credit = ["3739"]
+required = ["document_number", "payment_purpose", "counterparty_name", "counterparty_iban"]
+policy = "POL-008"
+
+[[operations]]
+code = "transfer_out_settlement"
+family = "transfers"
+debit = ["3739"]
+credit = ["1200"]
+required = ["document_number"]
+policy = "POL-008"
+
+[[operations]]
+code = "transfer_in_receipt"
+family = "transfers"
+debit = ["1200"]
+credit = ["3739"]
+required = ["document_number", "counterparty_iban"]
+policy = "POL-009"
+
+[[operations]]
+code = "transfer_in_credit"
+family = "transfers"
+debit = ["3739"]
+credit = ["2600", "2620"]
+required = ["document_number", "payment_purpose"]
+policy = "POL-009"
+
+[[operations]]
+code = "transfer_in_unidentified"
+family = "transfers"
+debit = ["3739"]
+credit = ["3720"]
+required = ["document_number", "payment_purpose"]
+policy = "POL-009"
+
+[[operations]]
+code = "suspense_clearing"
+family = "transfers"
+debit = ["3720"]
+credit = ["2600", "2620"]
+required = ["document_number", "payment_purpose"]
+policy = "POL-009"
+
+[[operations]]
+code = "interbranch_send"
+family = "interbranch"
+debit = ["2600", "2620"]
+credit = ["3900"]
+required = ["document_number", "payment_purpose"]
+policy = "POL-010"
+
+[[operations]]
+code = "interbranch_receive"
+family = "interbranch"
+debit = ["3901"]
+credit = ["2600", "2620"]
+required = ["document_number"]
+policy = "POL-010"
+
+# --- cards ------------------------------------------------------------------------------------
+
+[[operations]]
+code = "card_payment"
+family = "cards"
+debit = ["2625"]
+credit = ["2924"]
+required = ["document_number"]
+policy = "POL-011"
+
+[[operations]]
+code = "card_settlement"
+family = "cards"
+debit = ["2924"]
+credit = ["1500"]
+required = ["document_number"]
+policy = "POL-011"
+
+# --- fees -------------------------------------------------------------------------------------
+
+[[operations]]
+code = "fee_cash"
+family = "fees"
+debit = ["2600", "2620"]
+credit = ["6110"]
+required = ["document_number"]
+policy = "POL-012"
+
+[[operations]]
+code = "fee_transfer"
+family = "fees"
+debit = ["2600", "2620"]
+credit = ["6111"]
+required = ["document_number"]
+policy = "POL-012"
+
+[[operations]]
+code = "fee_card"
+family = "fees"
+debit = ["2625"]
+credit = ["6112"]
+required = ["document_number"]
+policy = "POL-012"
+
+# --- deposits ---------------------------------------------------------------------------------
+
+[[operations]]
+code = "deposit_placement_individual"
+family = "deposits"
+debit = ["2620"]
+credit = ["2630", "2635"]
+required = ["document_number"]
+policy = "POL-013"
+
+[[operations]]
+code = "deposit_interest_accrual_individual"
+family = "deposits"
+debit = ["7041"]
+credit = ["2638"]
+required = ["document_number"]
+policy = "POL-013"
+
+[[operations]]
+code = "deposit_interest_payout_individual"
+family = "deposits"
+debit = ["2638"]
+credit = ["2620"]
+required = ["document_number"]
+policy = "POL-013"
+
+[[operations]]
+code = "deposit_placement_business"
+family = "deposits"
+debit = ["2600"]
+credit = ["2610"]
+required = ["document_number"]
+policy = "POL-014"
+
+[[operations]]
+code = "deposit_interest_accrual_business"
+family = "deposits"
+debit = ["7040"]
+credit = ["2618"]
+required = ["document_number"]
+policy = "POL-014"
+
+# --- loans ------------------------------------------------------------------------------------
+
+[[operations]]
+code = "loan_issue_individual"
+family = "loans"
+debit = ["2202", "2203"]
+credit = ["2620"]
+required = ["document_number"]
+policy = "POL-015"
+
+[[operations]]
+code = "loan_interest_accrual_individual"
+family = "loans"
+debit = ["2208"]
+credit = ["6026"]
+required = ["document_number"]
+policy = "POL-015"
+
+[[operations]]
+code = "loan_repayment_individual"
+family = "loans"
+debit = ["2620"]
+credit = ["2202", "2203", "2208"]
+required = ["document_number"]
+policy = "POL-015"
+
+[[operations]]
+code = "loan_issue_business"
+family = "loans"
+debit = ["2020", "2021"]
+credit = ["2600"]
+required = ["document_number"]
+policy = "POL-016"
+
+[[operations]]
+code = "loan_interest_accrual_business"
+family = "loans"
+debit = ["2028"]
+credit = ["6020"]
+required = ["document_number"]
+policy = "POL-016"
+
+[[operations]]
+code = "loan_repayment_business"
+family = "loans"
+debit = ["2600"]
+credit = ["2020", "2021", "2028"]
+required = ["document_number"]
+policy = "POL-016"
+
+[[operations]]
+code = "provision_charge"
+family = "loans"
+debit = ["7702"]
+credit = ["2209", "2029"]
+required = ["document_number"]
+policy = "POL-017"
+
+# --- payroll and expenses ---------------------------------------------------------------------
+
+[[operations]]
+code = "salary_accrual"
+family = "payroll"
+debit = ["7300"]
+credit = ["3641"]
+required = ["document_number"]
+policy = "POL-021"
+
+[[operations]]
+code = "social_contribution_accrual"
+family = "payroll"
+debit = ["7302"]
+credit = ["3652"]
+required = ["document_number"]
+policy = "POL-021"
+
+[[operations]]
+code = "salary_payout"
+family = "payroll"
+debit = ["3641"]
+credit = ["2620"]
+required = ["document_number"]
+policy = "POL-021"
+
+[[operations]]
+code = "tax_withholding"
+family = "payroll"
+debit = ["3641"]
+credit = ["3622"]
+required = ["document_number"]
+policy = "POL-021"
+
+[[operations]]
+code = "admin_expense_accrual"
+family = "expenses"
+debit = ["7390"]
+credit = ["3610"]
+required = ["document_number", "payment_purpose"]
+policy = "POL-022"
+
+[[operations]]
+code = "admin_expense_payment"
+family = "expenses"
+debit = ["3610"]
+credit = ["3739"]
+required = ["document_number", "payment_purpose", "counterparty_name", "counterparty_iban"]
+policy = "POL-022"
+
+[[operations]]
+code = "depreciation"
+family = "expenses"
+debit = ["7420"]
+credit = ["4309", "4409", "4509"]
+required = ["document_number"]
+policy = "POL-023"
+
+# --- approval limits --------------------------------------------------------------------------
+# Above the threshold (UAH equivalent at the fixed rates) the posting needs `approved_by`,
+# and the approver must not be the employee who created it (POL-005 v2, 4.3; POL-029).
+
+[[limits]]
+operation = "cash_withdrawal_individual"
+threshold_uah = 150000
+effective_from = 2025-01-01
+effective_to = 2026-06-30
+policy = "POL-005 v1, 4.1"
+
+[[limits]]
+operation = "cash_withdrawal_individual"
+threshold_uah = 100000
+effective_from = 2026-07-01
+policy = "POL-005 v2, 4.1"
+
+[[limits]]
+operation = "cash_withdrawal_business"
+threshold_uah = 50000
+effective_from = 2025-01-01
+effective_to = 2026-06-30
+policy = "POL-005 v1, 4.2"
+
+[[limits]]
+operation = "cash_withdrawal_business"
+threshold_uah = 50000
+effective_from = 2026-07-01
+policy = "POL-005 v2, 4.2"

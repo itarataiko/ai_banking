@@ -1,0 +1,241 @@
+{"posting_id": "P0000047", "types": ["name", "tax_number"]}
+{"posting_id": "P0000181", "types": ["name", "tax_number"]}
+{"posting_id": "P0000298", "types": ["iban"]}
+{"posting_id": "P0000385", "types": ["iban"]}
+{"posting_id": "P0000455", "types": ["name", "phone"]}
+{"posting_id": "P0000530", "types": ["name", "tax_number"]}
+{"posting_id": "P0000585", "types": ["iban"]}
+{"posting_id": "P0000588", "types": ["name"]}
+{"posting_id": "P0000648", "types": ["name", "tax_number"]}
+{"posting_id": "P0000657", "types": ["name", "phone"]}
+{"posting_id": "P0000660", "types": ["name", "tax_number"]}
+{"posting_id": "P0000804", "types": ["name"]}
+{"posting_id": "P0000807", "types": ["name", "phone"]}
+{"posting_id": "P0000872", "types": ["name", "phone"]}
+{"posting_id": "P0000875", "types": ["iban"]}
+{"posting_id": "P0000934", "types": ["name"]}
+{"posting_id": "P0000943", "types": ["iban"]}
+{"posting_id": "P0001229", "types": ["name", "tax_number"]}
+{"posting_id": "P0001301", "types": ["name"]}
+{"posting_id": "P0001451", "types": ["name", "phone"]}
+{"posting_id": "P0001533", "types": ["name"]}
+{"posting_id": "P0001611", "types": ["name", "tax_number"]}
+{"posting_id": "P0001666", "types": ["name"]}
+{"posting_id": "P0002241", "types": ["name"]}
+{"posting_id": "P0002250", "types": ["name", "tax_number"]}
+{"posting_id": "P0002320", "types": ["name", "tax_number"]}
+{"posting_id": "P0002384", "types": ["iban"]}
+{"posting_id": "P0002387", "types": ["iban"]}
+{"posting_id": "P0002447", "types": ["name", "tax_number"]}
+{"posting_id": "P0002453", "types": ["iban"]}
+{"posting_id": "P0002534", "types": ["iban"]}
+{"posting_id": "P0002609", "types": ["name", "tax_number"]}
+{"posting_id": "P0002893", "types": ["name"]}
+{"posting_id": "P0002905", "types": ["iban"]}
+{"posting_id": "P0002908", "types": ["name", "phone"]}
+{"posting_id": "P0003260", "types": ["name"]}
+{"posting_id": "P0003272", "types": ["name"]}
+{"posting_id": "P0003287", "types": ["name", "tax_number"]}
+{"posting_id": "P0003370", "types": ["name"]}
+{"posting_id": "P0003510", "types": ["name", "phone"]}
+{"posting_id": "P0003652", "types": ["name", "phone"]}
+{"posting_id": "P0003742", "types": ["name", "tax_number"]}
+{"posting_id": "P0003872", "types": ["name"]}
+{"posting_id": "P0003936", "types": ["name", "tax_number"]}
+{"posting_id": "P0004137", "types": ["name"]}
+{"posting_id": "P0004152", "types": ["name", "tax_number"]}
+{"posting_id": "P0004210", "types": ["name", "tax_number"]}
+{"posting_id": "P0004350", "types": ["name"]}
+{"posting_id": "P0004780", "types": ["name", "tax_number"]}
+{"posting_id": "P0004876", "types": ["name", "tax_number"]}
+{"posting_id": "P0005004", "types": ["name"]}
+{"posting_id": "P0005058", "types": ["name"]}
+{"posting_id": "P0005152", "types": ["name", "tax_number"]}
+{"posting_id": "P0005361", "types": ["name"]}
+{"posting_id": "P0005367", "types": ["name", "phone"]}
+{"posting_id": "P0005518", "types": ["iban"]}
+{"posting_id": "P0005691", "types": ["iban"]}
+{"posting_id": "P0005898", "types": ["iban"]}
+{"posting_id": "P0005901", "types": ["name", "tax_number"]}
+{"posting_id": "P0005904", "types": ["name", "phone"]}
+{"posting_id": "P0005925", "types": ["name", "tax_number"]}
+{"posting_id": "P0006134", "types": ["name", "tax_number"]}
+{"posting_id": "P0006140", "types": ["name", "tax_number"]}
+{"posting_id": "P0006199", "types": ["iban"]}
+{"posting_id": "P0006261", "types": ["name", "tax_number"]}
+{"posting_id": "P0006264", "types": ["name", "phone"]}
+{"posting_id": "P0006412", "types": ["name", "phone"]}
+{"posting_id": "P0006688", "types": ["name", "tax_number"]}
+{"posting_id": "P0006759", "types": ["name", "phone"]}
+{"posting_id": "P0006768", "types": ["iban"]}
+{"posting_id": "P0006836", "types": ["iban"]}
+{"posting_id": "P0006998", "types": ["name", "tax_number"]}
+{"posting_id": "P0007073", "types": ["iban"]}
+{"posting_id": "P0007282", "types": ["iban"]}
+{"posting_id": "P0007360", "types": ["name", "tax_number"]}
+{"posting_id": "P0007378", "types": ["name"]}
+{"posting_id": "P0007381", "types": ["name", "tax_number"]}
+{"posting_id": "P0007522", "types": ["iban"]}
+{"posting_id": "P0007808", "types": ["name", "tax_number"]}
+{"posting_id": "P0007859", "types": ["name", "tax_number"]}
+{"posting_id": "P0007910", "types": ["iban"]}
+{"posting_id": "P0007974", "types": ["name", "tax_number"]}
+{"posting_id": "P0008056", "types": ["iban"]}
+{"posting_id": "P0008131", "types": ["name"]}
+{"posting_id": "P0008270", "types": ["name", "tax_number"]}
+{"posting_id": "P0008347", "types": ["iban"]}
+{"posting_id": "P0008530", "types": ["iban"]}
+{"posting_id": "P0008751", "types": ["iban"]}
+{"posting_id": "P0008822", "types": ["iban"]}
+{"posting_id": "P0008831", "types": ["name", "tax_number"]}
+{"posting_id": "P0008903", "types": ["name"]}
+{"posting_id": "P0008915", "types": ["name"]}
+{"posting_id": "P0009048", "types": ["name"]}
+{"posting_id": "P0009182", "types": ["name"]}
+{"posting_id": "P0009264", "types": ["name", "phone"]}
+{"posting_id": "P0009682", "types": ["iban"]}
+{"posting_id": "P0009685", "types": ["name", "phone"]}
+{"posting_id": "P0009828", "types": ["name", "phone"]}
+{"posting_id": "P0009898", "types": ["name"]}
+{"posting_id": "P0009974", "types": ["name", "phone"]}
+{"posting_id": "P0010057", "types": ["iban"]}
+{"posting_id": "P0010189", "types": ["name", "phone"]}
+{"posting_id": "P0010192", "types": ["name"]}
+{"posting_id": "P0010256", "types": ["name"]}
+{"posting_id": "P0010348", "types": ["name", "tax_number"]}
+{"posting_id": "P0010633", "types": ["name"]}
+{"posting_id": "P0010724", "types": ["iban"]}
+{"posting_id": "P0010824", "types": ["iban"]}
+{"posting_id": "P0010881", "types": ["name", "phone"]}
+{"posting_id": "P0010890", "types": ["iban"]}
+{"posting_id": "P0010896", "types": ["iban"]}
+{"posting_id": "P0010953", "types": ["iban"]}
+{"posting_id": "P0011218", "types": ["name", "tax_number"]}
+{"posting_id": "P0011230", "types": ["iban"]}
+{"posting_id": "P0011290", "types": ["name", "phone"]}
+{"posting_id": "P0011369", "types": ["name", "tax_number"]}
+{"posting_id": "P0011519", "types": ["name", "tax_number"]}
+{"posting_id": "P0011583", "types": ["name", "phone"]}
+{"posting_id": "P0011586", "types": ["name", "tax_number"]}
+{"posting_id": "P0011653", "types": ["name", "phone"]}
+{"posting_id": "P0011716", "types": ["name", "phone"]}
+{"posting_id": "P0011734", "types": ["name", "phone"]}
+{"posting_id": "P0011791", "types": ["name"]}
+{"posting_id": "P0011794", "types": ["name"]}
+{"posting_id": "P0011873", "types": ["name", "tax_number"]}
+{"posting_id": "P0011963", "types": ["name", "tax_number"]}
+{"posting_id": "P0012406", "types": ["iban"]}
+{"posting_id": "P0012473", "types": ["iban"]}
+{"posting_id": "P0012544", "types": ["name", "phone"]}
+{"posting_id": "P0012553", "types": ["name", "phone"]}
+{"posting_id": "P0012559", "types": ["name"]}
+{"posting_id": "P0012645", "types": ["name", "phone"]}
+{"posting_id": "P0012657", "types": ["name", "phone"]}
+{"posting_id": "P0012718", "types": ["iban"]}
+{"posting_id": "P0012797", "types": ["name"]}
+{"posting_id": "P0012851", "types": ["name"]}
+{"posting_id": "P0012857", "types": ["name"]}
+{"posting_id": "P0012938", "types": ["iban"]}
+{"posting_id": "P0013163", "types": ["name", "tax_number"]}
+{"posting_id": "P0013467", "types": ["name", "phone"]}
+{"posting_id": "P0013667", "types": ["iban"]}
+{"posting_id": "P0014301", "types": ["name", "tax_number"]}
+{"posting_id": "P0014385", "types": ["iban"]}
+{"posting_id": "P0014474", "types": ["name"]}
+{"posting_id": "P0014607", "types": ["name", "tax_number"]}
+{"posting_id": "P0014610", "types": ["name"]}
+{"posting_id": "P0014619", "types": ["iban"]}
+{"posting_id": "P0014754", "types": ["name"]}
+{"posting_id": "P0014760", "types": ["name"]}
+{"posting_id": "P0014766", "types": ["name", "phone"]}
+{"posting_id": "P0015009", "types": ["name"]}
+{"posting_id": "P0015205", "types": ["name"]}
+{"posting_id": "P0015276", "types": ["name", "phone"]}
+{"posting_id": "P0015386", "types": ["name"]}
+{"posting_id": "P0015556", "types": ["iban"]}
+{"posting_id": "P0015617", "types": ["iban"]}
+{"posting_id": "P0015673", "types": ["iban"]}
+{"posting_id": "P0015676", "types": ["name", "tax_number"]}
+{"posting_id": "P0015682", "types": ["name"]}
+{"posting_id": "P0015730", "types": ["name", "tax_number"]}
+{"posting_id": "P0015881", "types": ["name", "tax_number"]}
+{"posting_id": "P0015953", "types": ["iban"]}
+{"posting_id": "P0015956", "types": ["name"]}
+{"posting_id": "P0016357", "types": ["name", "tax_number"]}
+{"posting_id": "P0016359", "types": ["iban"]}
+{"posting_id": "P0016580", "types": ["name", "tax_number"]}
+{"posting_id": "P0016662", "types": ["name", "tax_number"]}
+{"posting_id": "P0016680", "types": ["iban"]}
+{"posting_id": "P0016937", "types": ["name", "tax_number"]}
+{"posting_id": "P0016940", "types": ["name", "phone"]}
+{"posting_id": "P0017022", "types": ["name"]}
+{"posting_id": "P0017034", "types": ["iban"]}
+{"posting_id": "P0017122", "types": ["name", "phone"]}
+{"posting_id": "P0017335", "types": ["iban"]}
+{"posting_id": "P0017485", "types": ["name", "tax_number"]}
+{"posting_id": "P0017557", "types": ["name"]}
+{"posting_id": "P0017560", "types": ["name", "tax_number"]}
+{"posting_id": "P0017789", "types": ["name"]}
+{"posting_id": "P0017930", "types": ["name", "tax_number"]}
+{"posting_id": "P0018010", "types": ["iban"]}
+{"posting_id": "P0018076", "types": ["name", "tax_number"]}
+{"posting_id": "P0018155", "types": ["name", "tax_number"]}
+{"posting_id": "P0018256", "types": ["name"]}
+{"posting_id": "P0018259", "types": ["name"]}
+{"posting_id": "P0018444", "types": ["iban"]}
+{"posting_id": "P0018530", "types": ["name", "phone"]}
+{"posting_id": "P0018605", "types": ["iban"]}
+{"posting_id": "P0018879", "types": ["iban"]}
+{"posting_id": "P0018882", "types": ["name", "tax_number"]}
+{"posting_id": "P0019091", "types": ["name", "tax_number"]}
+{"posting_id": "P0019307", "types": ["name", "tax_number"]}
+{"posting_id": "P0019366", "types": ["name", "phone"]}
+{"posting_id": "P0019435", "types": ["name", "tax_number"]}
+{"posting_id": "P0019662", "types": ["iban"]}
+{"posting_id": "P0019760", "types": ["name", "tax_number"]}
+{"posting_id": "P0019810", "types": ["name", "phone"]}
+{"posting_id": "P0019877", "types": ["name"]}
+{"posting_id": "P0020118", "types": ["name"]}
+{"posting_id": "P0020183", "types": ["name", "tax_number"]}
+{"posting_id": "P0020189", "types": ["name", "phone"]}
+{"posting_id": "P0020267", "types": ["name", "phone"]}
+{"posting_id": "P0020375", "types": ["name"]}
+{"posting_id": "P0020586", "types": ["name", "tax_number"]}
+{"posting_id": "P0020592", "types": ["name", "tax_number"]}
+{"posting_id": "P0020652", "types": ["name"]}
+{"posting_id": "P0020699", "types": ["name", "tax_number"]}
+{"posting_id": "P0020786", "types": ["iban"]}
+{"posting_id": "P0020864", "types": ["name", "tax_number"]}
+{"posting_id": "P0021080", "types": ["name", "phone"]}
+{"posting_id": "P0021274", "types": ["name"]}
+{"posting_id": "P0021335", "types": ["name"]}
+{"posting_id": "P0021341", "types": ["iban"]}
+{"posting_id": "P0021405", "types": ["name", "phone"]}
+{"posting_id": "P0021490", "types": ["name", "phone"]}
+{"posting_id": "P0021559", "types": ["name", "tax_number"]}
+{"posting_id": "P0021622", "types": ["name"]}
+{"posting_id": "P0021875", "types": ["name", "tax_number"]}
+{"posting_id": "P0021944", "types": ["name", "phone"]}
+{"posting_id": "P0022310", "types": ["name", "tax_number"]}
+{"posting_id": "P0022381", "types": ["name"]}
+{"posting_id": "P0022682", "types": ["iban"]}
+{"posting_id": "P0022729", "types": ["name", "phone"]}
+{"posting_id": "P0022880", "types": ["name"]}
+{"posting_id": "P0022886", "types": ["name", "phone"]}
+{"posting_id": "P0023012", "types": ["name", "phone"]}
+{"posting_id": "P0023212", "types": ["name"]}
+{"posting_id": "P0023282", "types": ["name"]}
+{"posting_id": "P0023291", "types": ["name", "phone"]}
+{"posting_id": "P0023363", "types": ["name", "phone"]}
+{"posting_id": "P0023366", "types": ["iban"]}
+{"posting_id": "P0023420", "types": ["name", "phone"]}
+{"posting_id": "P0023544", "types": ["name", "phone"]}
+{"posting_id": "P0023550", "types": ["name", "phone"]}
+{"posting_id": "P0023562", "types": ["name", "phone"]}
+{"posting_id": "P0023627", "types": ["name", "tax_number"]}
+{"posting_id": "P0023826", "types": ["name"]}
+{"posting_id": "P0023909", "types": ["name", "phone"]}
+{"posting_id": "P0023912", "types": ["iban"]}
+{"posting_id": "P0024065", "types": ["name"]}
+{"posting_id": "P0024126", "types": ["iban"]}
+{"posting_id": "P0024192", "types": ["name"]}

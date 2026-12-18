@@ -42,13 +42,29 @@ src/ai_banking/   the API (FastAPI): main.py builds the app, one module per area
   config.py       settings from the environment
   db.py           database access
   health.py       GET /health
+  migrate.py      the migration runner (python -m ai_banking.migrate)
+  load.py         loads generated data into PostgreSQL (python -m ai_banking.load)
+  ledger/         chart of accounts, posting rules register, the deterministic posting checker
+  datagen/        the seeded generator: customers, postings, planted errors, PDFs, golden sets
+data/             sources: chart_of_accounts.csv, posting_rules.toml, policies/*.md
+evals/golden/     labelled questions, agent tasks, attacks and ground truth (never in the DB)
 tests/            pytest; tests marked `integration` need TEST_DATABASE_URL
 db/migrations/    numbered SQL migrations
 docs/             BACKLOG.md (stages), CHANGELOG.md (what changed and why)
+build/            generated data (git-ignored)
 ```
 
 Later stages add: `web/` (React + TypeScript), `core_banking/` (the mock core banking service),
-`evals/` (the golden sets and the eval runner), `infra/` (Terraform for AWS).
+the eval runner in `evals/`, `infra/` (Terraform for AWS).
+
+## Data rules
+
+- `data/posting_rules.toml` (the register) and `data/policies/` say the same thing. Changing one
+  means changing the other; `tests/test_rules_and_policies.py` checks every account and limit.
+- A policy change is a new version file (`POL-005_v2.md`) with `effective_from`, and the old one
+  gets `effective_to` and `status: superseded`. Never rewrite a version in place.
+- After any change to `data/` or `datagen/`, run `python -m ai_banking.datagen` and commit
+  `evals/golden/`; the determinism test compares against it.
 
 ## Verify
 
@@ -57,12 +73,21 @@ pip install -e ".[dev]"
 ruff check . && ruff format --check .
 mypy
 pytest                                   # integration tests skip without TEST_DATABASE_URL
-docker compose up --build                # then: curl localhost:8000/health
+python -m ai_banking.datagen             # rebuilds build/ and evals/golden/ from seed 42
+docker compose up --build                # db, migrate, api; then: curl localhost:8000/health
+docker compose --profile seed run --rm seed   # generate and load the data
 ```
 
-CI (`.github/workflows/ci.yml`) runs lint, types and all tests against PostgreSQL with pgvector on
-every push and pull request, then builds the API image.
+CI (`.github/workflows/ci.yml`) runs migrations, lint, types and all tests against PostgreSQL with
+pgvector on every push and pull request, then starts the whole stack with Docker Compose, seeds it
+and checks `/health`.
 
 ## Pitfalls seen in this project
 
-(None yet. Add one line per mistake that cost time, so it is not repeated.)
+Add one line per mistake that cost time, so it is not repeated.
+
+- A rule written only in a policy and not in the register is invisible to the checker, so the
+  agent's ground truth and the documents disagree. Every checkable rule goes in both places.
+- Do not let the generator create cases that break a policy-only rule (for example an expense
+  above UAH 200,000 without CFO approval): the checker cannot see them, so they would be unlabelled
+  errors in the golden sets.

@@ -1,0 +1,401 @@
+{"posting_id": "P0000029", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0000071", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0000105", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0000111", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 87,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0000231", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 117,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0000248", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0000283", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 157,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0000305", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0000353", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 111,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0000420", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0000473", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0000713", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 110,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0000791", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 399,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0000811", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0000879", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0000908", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0000946", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0000969", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0000994", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0001030", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0001216", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0001219", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 105,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0001222", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 244,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0001227", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0001230", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0001232", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0001307", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0001379", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0001441", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 140,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0001528", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0001536", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0001605", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0001743", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0001800", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 81,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0001816", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0001842", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0001865", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0001940", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 143,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0002015", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0002025", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0002086", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0002139", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 124,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0002235", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 160,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0002254", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0002347", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0002399", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0002440", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 139,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0002453", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0002654", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0002695", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0002739", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 165,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0002763", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0002805", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 362,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0002822", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0003011", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0003051", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0003067", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0003069", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0003117", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 64,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0003245", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0003294", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0003296", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0003325", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0003364", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0003376", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0003426", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 166,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0003439", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0003499", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 166,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0003561", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0003587", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0003632", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 101,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0003637", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 153,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0003841", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0003929", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0003999", "kind": "wrong_correspondence", "variant": "salary_paid_from_expense", "description": "A salary was paid straight from expense account 7300 instead of 3641 (POL-021, 3.3)."}
+{"posting_id": "P0004016", "kind": "wrong_correspondence", "variant": "salary_paid_from_expense", "description": "A salary was paid straight from expense account 7300 instead of 3641 (POL-021, 3.3)."}
+{"posting_id": "P0004045", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 67,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0004200", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 103,750.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0004226", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0004362", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0004365", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0004369", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0004417", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 158,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0004495", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0004634", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0004670", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0004694", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0004760", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 101,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0004835", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0004945", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0005013", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0005059", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0005068", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0005149", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0005196", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0005417", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 157,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0005503", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0005519", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0005611", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0005614", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0005736", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 164,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0005782", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0005908", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0005926", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0005940", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0006019", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0006022", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0006035", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0006054", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0006058", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 131,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0006132", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0006211", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0006228", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0006248", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 103,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0006320", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0006413", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0006447", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0006587", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0006600", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 365,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0006601", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 103,750.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0006605", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 97,800.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0006673", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0006739", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 103,750.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0006771", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0006803", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0006846", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0006888", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0006916", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0007080", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0007094", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0007134", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0007142", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0007440", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0007469", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0007502", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0007537", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0007541", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0007573", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0007728", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0007737", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0007848", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 124,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0007913", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0007919", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0007992", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0008009", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0008054", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0008098", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0008202", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0008267", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0008308", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0008414", "kind": "wrong_correspondence", "variant": "salary_paid_from_expense", "description": "A salary was paid straight from expense account 7300 instead of 3641 (POL-021, 3.3)."}
+{"posting_id": "P0008423", "kind": "wrong_correspondence", "variant": "salary_paid_from_expense", "description": "A salary was paid straight from expense account 7300 instead of 3641 (POL-021, 3.3)."}
+{"posting_id": "P0008525", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0008533", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0008565", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0008603", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0008694", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0008700", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0008754", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0008809", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0008832", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0008886", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 355,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0008989", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0009210", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0009253", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0009326", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 158,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0009454", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 166,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0009466", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0009525", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0009689", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0009743", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 283,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0009823", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0009883", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0009954", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0009962", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0010047", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 95,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0010057", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0010113", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 148,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0010122", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 58,800.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0010177", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 53,400.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0010282", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0010315", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0010336", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0010414", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0010460", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0010474", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0010504", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0010543", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0010617", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 166,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0010771", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0010804", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0011003", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0011004", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 106,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0011188", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0011332", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0011418", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0011424", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 77,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0011452", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0011511", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 134,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0011565", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0011574", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0011629", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0011833", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0011869", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 138,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0011870", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 157,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0011894", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0011961", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0011982", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0012009", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0012019", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0012045", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0012072", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0012075", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0012145", "kind": "wrong_correspondence", "variant": "salary_paid_from_expense", "description": "A salary was paid straight from expense account 7300 instead of 3641 (POL-021, 3.3)."}
+{"posting_id": "P0012161", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0012231", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0012321", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0012330", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 193,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0012393", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 124,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0012395", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0012461", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 108,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0012648", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0012660", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0012719", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0012739", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0012764", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0012777", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 274,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0012780", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 117,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0012947", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0013011", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 99,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0013279", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0013422", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0013513", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0013664", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0013758", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0013804", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0013805", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 372,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0013845", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0013900", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0013954", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0013964", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0014015", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0014080", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0014176", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0014289", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0014377", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0014434", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0014455", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 124,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0014531", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0014604", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 70,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0014740", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 166,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0014764", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0014770", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0014787", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0014844", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0014992", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 116,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0014994", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 100,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0015133", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0015195", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 104,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0015197", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0015392", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0015399", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0015419", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0015519", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0015547", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 177,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0015583", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0015603", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 111,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0015809", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0015857", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0015966", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0015988", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0016014", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0016062", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0016147", "kind": "wrong_correspondence", "variant": "salary_paid_from_expense", "description": "A salary was paid straight from expense account 7300 instead of 3641 (POL-021, 3.3)."}
+{"posting_id": "P0016176", "kind": "wrong_correspondence", "variant": "salary_paid_from_expense", "description": "A salary was paid straight from expense account 7300 instead of 3641 (POL-021, 3.3)."}
+{"posting_id": "P0016191", "kind": "wrong_correspondence", "variant": "individual_interest_on_7040", "description": "Interest on deposits of individuals was charged to 7040, which is for business deposits (POL-013, 2.2)."}
+{"posting_id": "P0016227", "kind": "wrong_correspondence", "variant": "individual_interest_on_7040", "description": "Interest on deposits of individuals was charged to 7040, which is for business deposits (POL-013, 2.2)."}
+{"posting_id": "P0016257", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 166,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0016264", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 133,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0016288", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0016351", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 141,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0016357", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0016404", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0016427", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0016568", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0016610", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0016644", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0016645", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0016695", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0016791", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0016877", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0017125", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0017129", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0017394", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0017395", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0017400", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0017403", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0017409", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0017468", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 68,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0017563", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0017670", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0017855", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0017957", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0017968", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0018026", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0018127", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 124,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0018152", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0018160", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0018246", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 109,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0018389", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0018426", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 362,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0018597", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0018685", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0018795", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0018942", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0018945", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0019132", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0019205", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 103,750.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0019211", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0019228", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0019355", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0019494", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0019496", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0019511", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0019588", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0019594", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0019623", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0019757", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0019807", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0019819", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0019965", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0020049", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 162,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0020130", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0020175", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0020184", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0020262", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0020335", "kind": "wrong_correspondence", "variant": "salary_paid_from_expense", "description": "A salary was paid straight from expense account 7300 instead of 3641 (POL-021, 3.3)."}
+{"posting_id": "P0020441", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0020507", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 95,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0020639", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 122,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0020640", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 121,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0020667", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0020736", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0020759", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0020844", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0020991", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0021060", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0021084", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0021213", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 136,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0021234", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0021268", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 187,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0021329", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 76,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0021393", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0021433", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0021488", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0021562", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0021594", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0021617", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0021781", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0021787", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0021963", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0022021", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0022216", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0022229", "kind": "limit_exceeded", "variant": "self_approved", "description": "The cashier who created the withdrawal also approved it (POL-029, 2.1)."}
+{"posting_id": "P0022231", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0022304", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 130,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0022311", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0022419", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0022488", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 114,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0022620", "kind": "missing_field", "variant": "transfer_without_name", "description": "The transfer has no recipient name (POL-008, 3.1)."}
+{"posting_id": "P0023007", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 166,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0023145", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0023180", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0023275", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 139,000.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0023386", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0023421", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0023433", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0023473", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 126,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0023536", "kind": "limit_exceeded", "variant": "individual_above_limit_unapproved", "description": "UAH 107,500.00 is above the UAH 100,000 limit and has no approval."}
+{"posting_id": "P0023539", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0023551", "kind": "wrong_correspondence", "variant": "transfer_fee_to_6110", "description": "A transfer fee was credited to 6110; since 2026 it belongs on 6111 (POL-012 v2, 2.5)."}
+{"posting_id": "P0023556", "kind": "missing_field", "variant": "transfer_purpose_without_words", "description": "The payment purpose has no words (POL-025, 2.2)."}
+{"posting_id": "P0023574", "kind": "wrong_correspondence", "variant": "transfer_direct_to_1200", "description": "A customer transfer was posted straight to 1200, skipping transit account 3739 (POL-008, 2.3)."}
+{"posting_id": "P0023614", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}
+{"posting_id": "P0023619", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 174,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0023673", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0023685", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 133,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0023723", "kind": "wrong_correspondence", "variant": "card_payment_direct_to_1500", "description": "A card payment was posted straight to 1500, skipping 2924 (POL-011, 2.2)."}
+{"posting_id": "P0023754", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 197,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0023886", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 69,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0023888", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 147,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0024042", "kind": "limit_exceeded", "variant": "business_above_limit_unapproved", "description": "UAH 64,000.00 is above the UAH 50,000 limit and has no approval."}
+{"posting_id": "P0024105", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0024108", "kind": "wrong_correspondence", "variant": "withdrawal_from_atm_cash", "description": "Cash paid out at the desk was credited to ATM cash 1002 instead of 1001 (POL-005 v2, 2.2)."}
+{"posting_id": "P0024154", "kind": "wrong_correspondence", "variant": "interbranch_via_3902", "description": "A branch posted a customer transfer to 3902, which only the Head Office uses (POL-010, 2.3)."}
+{"posting_id": "P0024172", "kind": "missing_field", "variant": "business_cash_without_purpose", "description": "A business cash deposit has no payment purpose (POL-004, POL-025 3.1)."}
+{"posting_id": "P0024192", "kind": "missing_field", "variant": "transfer_without_iban", "description": "The transfer has no recipient IBAN (POL-008, 3.1)."}
+{"posting_id": "P0024249", "kind": "wrong_correspondence", "variant": "salary_paid_from_expense", "description": "A salary was paid straight from expense account 7300 instead of 3641 (POL-021, 3.3)."}
+{"posting_id": "P0024252", "kind": "wrong_correspondence", "variant": "salary_paid_from_expense", "description": "A salary was paid straight from expense account 7300 instead of 3641 (POL-021, 3.3)."}
+{"posting_id": "P0024271", "kind": "wrong_correspondence", "variant": "salary_paid_from_expense", "description": "A salary was paid straight from expense account 7300 instead of 3641 (POL-021, 3.3)."}
+{"posting_id": "P0024294", "kind": "missing_field", "variant": "missing_document_number", "description": "The document number is empty."}

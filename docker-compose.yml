@@ -9,13 +9,38 @@ services:
       - "5432:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
-      # Runs every migration in order, once, when the data volume is first created.
-      - ./db/migrations:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ai_banking -d ai_banking"]
       interval: 5s
       timeout: 3s
       retries: 10
+
+  # Applies pending migrations (python -m ai_banking.migrate), then exits.
+  migrate:
+    build: .
+    command: ["python", "-m", "ai_banking.migrate"]
+    environment:
+      DATABASE_URL: postgresql://ai_banking:${POSTGRES_PASSWORD:-ai_banking}@db:5432/ai_banking
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Generates the synthetic data and loads it: docker compose --profile seed run --rm seed
+  seed:
+    build: .
+    profiles: ["seed"]
+    command:
+      - sh
+      - -c
+      - >-
+        python -m ai_banking.datagen --seed 42 --out /tmp/build --golden /tmp/golden
+        && python -m ai_banking.load --data /tmp/build $${LOAD_ARGS:-}
+    environment:
+      DATABASE_URL: postgresql://ai_banking:${POSTGRES_PASSWORD:-ai_banking}@db:5432/ai_banking
+      LOAD_ARGS: ${LOAD_ARGS:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 
   api:
     build: .
@@ -24,8 +49,8 @@ services:
     ports:
       - "8000:8000"
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     healthcheck:
       test:
         - CMD

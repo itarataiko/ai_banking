@@ -1,0 +1,177 @@
+code,level,name,type
+1,class,Treasury and interbank operations,
+10,section,Cash and precious metals,
+100,group,Cash,
+1001,account,Banknotes and coins in the cash desk,A
+1002,account,Banknotes and coins in ATMs,A
+1003,account,Cash in collection,A
+1004,account,Cash in exchange offices,A
+1007,account,Cash in transit between branches,A
+101,group,Precious metals,
+1011,account,Precious metals in the vault,A
+12,section,Funds at the National Bank,
+120,group,Correspondent account with the National Bank,
+1200,account,Correspondent account with the National Bank,A
+121,group,Required reserves,
+1210,account,Required reserve funds at the National Bank,A
+15,section,Funds placed with other banks,
+150,group,Correspondent accounts with other banks,
+1500,account,Correspondent accounts with other banks,A
+1502,account,Overnight deposits placed with other banks,A
+152,group,Loans to other banks,
+1520,account,Short-term loans to other banks,A
+1528,account,Accrued income on loans to other banks,A
+1529,account,Provisions for loans to other banks,P
+16,section,Funds of other banks,
+160,group,Correspondent accounts of other banks,
+1600,account,Correspondent accounts of other banks,P
+162,group,Loans received from other banks,
+1621,account,Short-term loans received from other banks,P
+1628,account,Accrued expenses on loans received from other banks,P
+2,class,Operations with customers,
+20,section,Loans to businesses,
+202,group,Business loans,
+2020,account,Short-term loans to businesses,A
+2021,account,Long-term loans to businesses,A
+2028,account,Accrued income on business loans,A
+2029,account,Provisions for business loans,P
+22,section,Loans to individuals,
+220,group,Consumer and mortgage loans,
+2202,account,Consumer loans to individuals,A
+2203,account,Mortgage loans to individuals,A
+2206,account,Overdrafts on card accounts of individuals,A
+2208,account,Accrued income on loans to individuals,A
+2209,account,Provisions for loans to individuals,P
+26,section,Customer accounts,
+260,group,Current accounts of businesses,
+2600,account,Current accounts of businesses,AP
+2603,account,Distribution accounts for foreign currency sale,P
+2604,account,Business accounts for card transactions,P
+261,group,Term deposits of businesses,
+2610,account,Term deposits of businesses,P
+2618,account,Accrued expenses on business deposits,P
+262,group,Current accounts of individuals,
+2620,account,Current accounts of individuals,AP
+2625,account,Card accounts of individuals,AP
+263,group,Deposits of individuals,
+2630,account,Term deposits of individuals,P
+2635,account,Savings deposits of individuals,P
+2638,account,Accrued expenses on deposits of individuals,P
+265,group,Accounts of non-bank financial institutions,
+2650,account,Current accounts of non-bank financial institutions,P
+29,section,Customer settlements,
+290,group,Payables on customer operations,
+2902,account,Customer funds for transfer,P
+2909,account,Other payables to customers,P
+292,group,Card settlements,
+2924,account,Transit account for card transactions,AP
+3,class,"Securities, settlements and other assets and liabilities",
+30,section,Securities held for trading,
+301,group,Debt securities held for trading,
+3010,account,Debt securities held for trading,A
+3018,account,Accrued income on securities held for trading,A
+31,section,Securities at amortised cost,
+311,group,Government bonds at amortised cost,
+3110,account,Government bonds at amortised cost,A
+3118,account,Accrued income on government bonds,A
+35,section,Receivables,
+351,group,Receivables on business operations,
+3510,account,Receivables on business operations,A
+3519,account,Provisions for receivables,P
+352,group,Prepaid expenses,
+3520,account,Prepaid expenses,A
+355,group,Advances to employees,
+3550,account,Advances to employees,A
+357,group,Accrued income receivable,
+3570,account,Accrued fee income receivable,A
+36,section,Payables,
+360,group,Deferred income,
+3600,account,Deferred income,P
+361,group,Payables on business operations,
+3610,account,Payables on business operations,P
+362,group,Taxes payable,
+3621,account,Income tax payable,P
+3622,account,Other taxes payable,P
+364,group,Settlements with employees,
+3641,account,Salaries payable,P
+365,group,Payables to social funds,
+3652,account,Payables to state social funds,P
+37,section,Transit and suspense accounts,
+372,group,Funds pending clarification,
+3720,account,Funds pending clarification,P
+373,group,Transit accounts,
+3739,account,Transit account for customer transfers,AP
+38,section,Currency position,
+380,group,Currency position,
+3800,account,Currency position,AP
+3801,account,UAH equivalent of the currency position,AP
+39,section,Interbranch settlements,
+390,group,Interbranch settlements,
+3900,account,Interbranch settlements: funds sent,AP
+3901,account,Interbranch settlements: funds received,AP
+3902,account,Interbranch settlements: transit,AP
+4,class,Fixed and intangible assets,
+43,section,Premises,
+430,group,Premises,
+4300,account,Premises,A
+4309,account,Depreciation of premises,P
+44,section,Equipment,
+440,group,Equipment,
+4400,account,Computer and office equipment,A
+4409,account,Depreciation of equipment,P
+45,section,Intangible assets,
+450,group,Intangible assets,
+4500,account,Software and licences,A
+4509,account,Amortisation of intangible assets,P
+5,class,Equity,
+50,section,Capital,
+500,group,Share capital,
+5000,account,Share capital,P
+502,group,Reserves,
+5021,account,General reserve,P
+503,group,Retained earnings,
+5030,account,Retained earnings,AP
+504,group,Result of the current year,
+5040,account,Result of the current year,AP
+6,class,Income,
+60,section,Interest income,
+600,group,Interest income on interbank operations,
+6000,account,Interest income on loans to other banks,P
+602,group,Interest income on customer loans,
+6020,account,Interest income on business loans,P
+6026,account,Interest income on loans to individuals,P
+605,group,Interest income on securities,
+6050,account,Interest income on securities,P
+61,section,Fee income,
+611,group,Fee income,
+6110,account,Fee income on cash operations,P
+6111,account,Fee income on transfers,P
+6112,account,Fee income on card operations,P
+62,section,Trading result,
+620,group,Trading result,
+6204,account,Result from foreign exchange operations,AP
+63,section,Other income,
+639,group,Other operating income,
+6397,account,Other operating income,P
+7,class,Expenses,
+70,section,Interest expense,
+700,group,Interest expense on interbank operations,
+7000,account,Interest expense on loans from other banks,A
+704,group,Interest expense on customer funds,
+7040,account,Interest expense on business deposits,A
+7041,account,Interest expense on deposits of individuals,A
+71,section,Fee expense,
+710,group,Fee expense,
+7100,account,Fee expense,A
+73,section,Staff costs,
+730,group,Staff costs,
+7300,account,Salaries,A
+7302,account,Social contributions,A
+74,section,Administrative expenses,
+739,group,Other administrative expenses,
+7390,account,Other administrative expenses,A
+742,group,Depreciation and amortisation,
+7420,account,Depreciation and amortisation expense,A
+77,section,Provision charges,
+770,group,Provision charges,
+7702,account,Provision charges for loans,A
