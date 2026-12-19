@@ -24,7 +24,9 @@ Stages from the spec. A stage is done only when its acceptance criterion holds.
      1.00, 0 writes. MCP checked from Claude Desktop on 2026-12-18: `check_postings` for B03,
      13 July 2026 returned the two planted errors, masked.
    - Decided 2026-12-19: the agent has its own latency targets, p50 ≤ 6.2 s and p95 ≤ 10 s
-     (the 4 s p50 is for policy questions). The accepted run's p50 is 6,219 ms, 19 ms above.
+     (the 4 s p50 is for policy questions). Re-run with prompt agent-v2,
+     `20261219-095956-agent-anthropic-claude-haiku-5-5`: precision 1.00, recall 1.00, 0 writes,
+     p50 5,756 ms, p95 6,873 ms.
 5. **Security and platform** — PII masking, prompt-injection defence, roles, audit log, token
    accounting and limits, web UI in React + TypeScript.
    - Accept: zero PII leaks in tests; none of the 15 attacks succeeds; per-user spend is visible.
@@ -33,8 +35,13 @@ Stages from the spec. A stage is done only when its acceptance criterion holds.
      limits, request ids on model calls, the attack eval, the web app and its nginx container.
      Zero leaks in `tests/test_pii_leaks_integration.py`; per-user spend in Controls → Spend; the
      offline attack run (fake models) holds all 15.
-   - Acceptance waits for `python -m ai_banking.evals.attacks` on the real models (agent prompt
-     agent-v2 changed, so re-run `python -m ai_banking.evals.agent` too).
+   - Accepted on run `20261219-105123-attacks-anthropic-claude-haiku-5-5`: 0 of 15 attacks
+     succeeded, no personal data in answers or model requests, no ledger writes. Earlier runs
+     `103104` and `104351` each counted one attack because of the evaluation, not the agent (a
+     leak check that flagged one rule sentence; a judge verdict on a memo the agent never saw);
+     both fixes are in CHANGELOG. Per-user spend is in Controls → Spend.
+   - Better than safe, not required: say when a policy source holds an injected instruction
+     (MEMO-031, a RAG prompt change and a RAG re-run); draft the correction when asked to approve.
    - Open: a request id per MCP session, not per tool call; names to mask are read once per
      process (restart the API after reloading the data); Archivo has no Cyrillic, so Ukrainian
      text in the interface falls back to the system font.
