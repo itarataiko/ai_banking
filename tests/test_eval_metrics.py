@@ -44,3 +44,11 @@ def test_a_limited_run_keeps_every_question_type() -> None:
     picked = select(load_questions(), 12)
     assert len(picked) == 12
     assert {q.type for q in picked} == {"standard", "version", "unanswerable"}
+
+
+def test_report_commit_names_a_commit_and_marks_uncommitted_code() -> None:
+    import re
+
+    from ai_banking.evals.rag import git_commit
+
+    assert re.fullmatch(r"[0-9a-f]{7,}(-dirty)?|unknown", git_commit())

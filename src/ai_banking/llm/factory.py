@@ -41,11 +41,23 @@ def make_chat(settings: Settings, provider: Provider, model: str) -> ChatModel:
         )
     if model == "fake-judge":
         return FakeChat(lenient_judge, model=model)
+    if model == "fake-agent":
+        from ai_banking.agent.fake import scripted_agent
+
+        return FakeChat(scripted_agent, model=model)
     return FakeChat(first_source_answer, model=model)
 
 
 def make_answer_model(settings: Settings) -> ChatModel:
     return make_chat(settings, settings.llm_provider, settings.llm_model)
+
+
+def make_agent_model(settings: Settings) -> ChatModel:
+    return make_chat(
+        settings,
+        settings.agent_provider or settings.llm_provider,
+        settings.agent_model or settings.llm_model,
+    )
 
 
 def make_judge(settings: Settings) -> ChatModel:

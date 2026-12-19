@@ -6,11 +6,15 @@ from typing import Literal
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from ai_banking.paths import ROOT
+
 Provider = Literal["openai", "anthropic", "fake"]
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    # The repo's .env is found from any working directory (Claude Desktop starts the MCP server
+    # elsewhere); a .env in the working directory, if any, wins.
+    model_config = SettingsConfigDict(env_file=(ROOT / ".env", ".env"), extra="ignore")
 
     database_url: str = "postgresql://ai_banking:ai_banking@localhost:5432/ai_banking"
     # /health must answer quickly even when the database is down; libpq's minimum is 2 s.
@@ -41,6 +45,15 @@ class Settings(BaseSettings):
     # The judge in evaluations must be a different model from the one that answers.
     judge_provider: Provider = "openai"
     judge_model: str = "gpt-6.1-terra"
+
+    # The agent: its model (the answer model unless set) and a cap on its steps per request.
+    agent_provider: Provider | None = None
+    agent_model: str | None = None
+    agent_max_steps: int = 8
+
+    # The core banking service. Writes need the shared secret that signs approvals.
+    core_banking_url: str = "http://localhost:8001"
+    core_banking_secret: SecretStr | None = None
 
 
 @lru_cache

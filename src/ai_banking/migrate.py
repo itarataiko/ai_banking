@@ -78,12 +78,23 @@ def migrate(database_url: str, directory: Path = MIGRATIONS_DIR) -> list[str]:
     return applied_now
 
 
+def setup_checkpoints(database_url: str) -> None:
+    """LangGraph keeps paused agent runs in its own tables, created by its own idempotent setup."""
+    from langgraph.checkpoint.postgres import PostgresSaver
+
+    with PostgresSaver.from_conn_string(database_url) as saver:
+        saver.setup()
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Apply pending database migrations.")
     parser.add_argument("--database-url", default=None)
     args = parser.parse_args(argv)
-    applied = migrate(args.database_url or get_settings().database_url)
+    url = args.database_url or get_settings().database_url
+    applied = migrate(url)
     print("applied: " + (", ".join(applied) if applied else "nothing, already up to date"))
+    setup_checkpoints(url)
+    print("LangGraph checkpoint tables: ready")
 
 
 if __name__ == "__main__":

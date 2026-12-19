@@ -14,6 +14,8 @@ RUN pip install .
 # Migrations, the chart of accounts, the posting rules and the policy sources.
 COPY db ./db
 COPY data ./data
+# COPY keeps the files' modes from the build context; 600 files would be unreadable to `app`.
+RUN chmod -R a+rX /app/db /app/data
 
 RUN useradd --create-home --uid 10001 app
 USER app

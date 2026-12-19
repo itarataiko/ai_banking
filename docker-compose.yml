@@ -1,6 +1,7 @@
 services:
   db:
     image: pgvector/pgvector:pg17
+    restart: unless-stopped  # comes back with Docker Desktop, so local MCP clients find it
     environment:
       POSTGRES_USER: ai_banking
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ai_banking}
@@ -15,7 +16,7 @@ services:
       timeout: 3s
       retries: 10
 
-  # Applies pending migrations (python -m ai_banking.migrate), then exits.
+  # Applies pending migrations and LangGraph's checkpoint tables, then exits.
   migrate:
     build: .
     command: ["python", "-m", "ai_banking.migrate"]
@@ -50,6 +51,29 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  # The mock core banking system: the ledger behind its own REST API. Writes need the secret.
+  core-banking:
+    build: .
+    command: ["uvicorn", "core_banking.app:app", "--host", "0.0.0.0", "--port", "8001"]
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://ai_banking:${POSTGRES_PASSWORD:-ai_banking}@db:5432/ai_banking
+      CORE_BANKING_SECRET: ${CORE_BANKING_SECRET:-}
+    ports:
+      - "8001:8001"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   api:
     build: .
     environment:
@@ -58,12 +82,17 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
       LLM_MODEL: ${LLM_MODEL:-claude-haiku-5-5}
+      AGENT_MODEL: ${AGENT_MODEL:-}
       EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-openai}
+      CORE_BANKING_URL: http://core-banking:8001
+      CORE_BANKING_SECRET: ${CORE_BANKING_SECRET:-}
     ports:
       - "8000:8000"
     depends_on:
       migrate:
         condition: service_completed_successfully
+      core-banking:
+        condition: service_healthy
     healthcheck:
       test:
         - CMD

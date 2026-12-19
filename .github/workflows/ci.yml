@@ -55,6 +55,7 @@ jobs:
           python -m ai_banking.load --replace
           python -m ai_banking.rag.ingest
           python -m ai_banking.evals.rag --mode both --limit 12 --out /tmp/reports
+          LLM_MODEL=fake-agent python -m ai_banking.evals.agent --out /tmp/reports
 
   # The whole stack as a developer runs it: build, migrate, seed, serve.
   compose:
@@ -64,9 +65,14 @@ jobs:
     env:
       LLM_PROVIDER: fake
       LLM_MODEL: fake-chat
+      AGENT_MODEL: fake-agent
       EMBEDDING_PROVIDER: fake
+      CORE_BANKING_SECRET: ci-only-secret
     steps:
       - uses: actions/checkout@v4
+      - name: Make data files private, as they can be on a developer's Mac
+        # Regression check: the image must still read migrations and data (Dockerfile chmod).
+        run: chmod -R go-rwx db data
       - name: Build and start
         run: docker compose up --build --detach api
       - name: Wait for /health
@@ -83,12 +89,18 @@ jobs:
           docker compose exec -T db psql -U ai_banking -d ai_banking -v ON_ERROR_STOP=1 \
             -c "SELECT count(*) AS postings FROM postings" \
             -c "SELECT count(*) AS documents FROM documents"
-      - name: Ask a question
+      - name: Ask a question and run the agent
         run: |
+          TOKEN=$(docker compose run --rm api python -m ai_banking.users add ci \
+            --employee E0101 --role accountant | tail -1)
           curl --fail --silent -X POST localhost:8000/ask \
-            -H 'Content-Type: application/json' -H 'X-User-Id: ci' \
+            -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" \
             -d '{"question": "How is a cash deposit to a card account recorded?"}' \
             | python -c "import json, sys; r = json.load(sys.stdin); print(r); assert r['citations']"
+          curl --fail --silent -X POST localhost:8000/agent/runs \
+            -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" \
+            -d '{"request": "Check the transfer postings of branch B03 (Lviv) for 13 July 2026"}' \
+            | python -c "import json, sys; r = json.load(sys.stdin); print(r); assert r['findings']"
       - name: Logs
         if: failure()
         run: docker compose logs

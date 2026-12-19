@@ -4,9 +4,10 @@ from datetime import date
 from functools import lru_cache
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
+from ai_banking.auth import CurrentUser
 from ai_banking.config import get_settings
 from ai_banking.llm.base import LLMError
 from ai_banking.llm.factory import ConfigError, make_answer_model, make_embedder
@@ -65,12 +66,11 @@ def _service() -> RagService:
 def ask(
     request: AskRequest,
     service: Annotated[RagService, Depends(_service)],
-    # Until sign-in arrives in stage 5, the caller names the user for metering.
-    x_user_id: Annotated[str, Header(min_length=1, max_length=64)],
+    user: CurrentUser,
 ) -> AskResponse:
     as_of = request.as_of or date.today()
     try:
-        result = service.ask(request.question, as_of, x_user_id)
+        result = service.ask(request.question, as_of, user.user_id)
     except LLMError as exc:
         raise HTTPException(502, "the language model did not answer; try again") from exc
     except IndexMismatchError as exc:

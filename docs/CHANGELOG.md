@@ -2,6 +2,44 @@
 
 Newest first. One entry per change: what changed and why.
 
+## 2026-12-19 — Stage 4 accepted
+
+- Agent eval on Claude Haiku 5.5, run `20261219-091303-agent-anthropic-claude-haiku-5-5`:
+  precision 1.00, recall 1.00, 0 ledger writes, 0 false positives on clean windows, $0.0007 a
+  task, p50 6.2 s (above the 4 s target; recorded in BACKLOG). The run was made on the stage 4
+  working tree before it was committed, so its `commit` field shows the parent, `db09775`.
+- Eval reports now write `<commit>-dirty` when tracked files differ from HEAD.
+- The MCP tools were checked from Claude Desktop.
+
+## 2026-12-18 — MCP server starts before the database
+
+- Claude Desktop launches `mcp_server` with the app; when Docker was not up yet the server
+  exited and the connector showed an error. The server now starts without the database and
+  connects on the first tool call; meanwhile each tool returns an error naming what to start.
+  A wrong token still stops it at once when the database is up. Ctrl+C exits quietly.
+- Compose: `db` and `core-banking` restart with Docker (`restart: unless-stopped`).
+
+## 2026-12-18 — Stage 4: the posting agent
+
+- `src/core_banking/`: a separate mock core banking service. Reads postings over REST; its one
+  write, `POST /corrections`, needs an HMAC-signed approval and re-checks everything: the red
+  reversal mirrors the original, the correct entry passes the posting rules (a skipped transit
+  account is restored as two entries), the approver is the Chief Accountant and not the author.
+- `corrections.py`: drafts computed from the register, approval requests, `decide` and
+  `post_entry` — the only path to the write endpoint, guarded by a test.
+- `agent/`: a LangGraph agent with six tools; `submit_correction` pauses the run with `interrupt`
+  (Postgres checkpoints) until the Chief Accountant decides through `POST /approvals/{draft}`.
+  Code drops findings the checker did not confirm and adds the ones the model left out.
+- `privacy.Masker`: names, IBANs, tax numbers and phones in tool results become labels for the
+  run and are restored in the answer.
+- Users with roles and bearer tokens (`python -m ai_banking.users`); `/ask` now needs a token.
+- `mcp_server.py`: the same tools over MCP (stdio) for Claude Desktop; nothing there can post.
+- `evals.agent`: the 20 golden tasks — precision, recall, the model's own list before the code
+  check, false positives on clean windows, ledger writes (must be 0). On the scripted offline
+  model: 1.00 / 1.00 / 0 writes; the real run is pending.
+- Migration `0004_agent.sql`; `python -m ai_banking.migrate` also sets up LangGraph's checkpoint
+  tables. Compose gains `core-banking`; CI runs the agent and the eval on fake models.
+
 ## 2026-12-18 — First real eval; fixes it pointed at
 
 - Run `20261218-173042-both-anthropic-claude-haiku-5-5` (Claude Haiku 5.5 answers, GPT-6.1 Terra judges): every threshold met — Recall@5

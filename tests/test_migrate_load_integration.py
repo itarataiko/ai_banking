@@ -18,7 +18,7 @@ pytestmark = pytest.mark.integration
 
 
 def test_migrations_apply_once(fresh_db: str) -> None:
-    assert migrate(fresh_db) == ["0001_pgvector", "0002_ledger", "0003_rag"]
+    assert migrate(fresh_db) == ["0001_pgvector", "0002_ledger", "0003_rag", "0004_agent"]
     assert migrate(fresh_db) == []
 
 
@@ -60,8 +60,12 @@ def test_load_round_trip_keeps_every_planted_error_and_no_ground_truth(
         }
     found = {(p.posting_id, v.kind) for p in postings for v in check_posting(p, register)}
     assert found == planted
-    # The ground truth stays in evals/golden: the postings carry nothing beyond the CSV columns,
+    # The ground truth stays in evals/golden: the postings carry only the CSV columns and the
+    # correction bookkeeping,
     # and no table or column is named after errors or expectations.
-    assert {c for t, c in columns if t == "postings"} == set(POSTING_COLUMNS)
+    correction_bookkeeping = {"entry_type", "corrects", "approval_id"}  # POL-024, stage 4
+    assert {c for t, c in columns if t == "postings"} == set(
+        POSTING_COLUMNS
+    ) | correction_bookkeeping
     names = {t for t, _ in columns} | {c for _, c in columns}
     assert not [n for n in names if any(w in n for w in ("planted", "expected", "golden", "error"))]

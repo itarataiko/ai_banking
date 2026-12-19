@@ -21,6 +21,7 @@ PRICES: dict[str, tuple[Decimal, Decimal]] = {
     # Test doubles cost nothing.
     "fake-chat": (Decimal("0"), Decimal("0")),
     "fake-judge": (Decimal("0"), Decimal("0")),
+    "fake-agent": (Decimal("0"), Decimal("0")),
     "fake-embedding": (Decimal("0"), Decimal("0")),
 }
 

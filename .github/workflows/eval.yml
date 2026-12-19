@@ -60,6 +60,9 @@ jobs:
           LIMIT=""
           if [ "${{ github.event_name }}" = "pull_request" ]; then LIMIT="--limit 12"; fi
           python -m ai_banking.evals.rag --mode both $LIMIT
+          AGENT_LIMIT=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then AGENT_LIMIT="--limit 5"; fi
+          python -m ai_banking.evals.agent $AGENT_LIMIT
           cat evals/reports/*/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: steps.keys.outputs.skip != 'true'

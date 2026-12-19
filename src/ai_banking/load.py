@@ -35,7 +35,7 @@ TABLES = (
     "documents",
 )
 # Tables built from the loaded data; --replace clears them too.
-DEPENDENT = ("chunks",)
+DEPENDENT = ("chunks", "correction_drafts")
 NULLABLE_IN_POSTINGS = {
     "document_number",
     "payment_purpose",

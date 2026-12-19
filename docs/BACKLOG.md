@@ -20,6 +20,11 @@ Stages from the spec. A stage is done only when its acceptance criterion holds.
 4. **Agent** — LangGraph, tools, mock core banking service, chief-accountant approval, MCP server.
    - Accept: agent accuracy meets its threshold; zero writes without approval; tools work from
      Claude Desktop over MCP.
+   - Accepted on run `20261219-091303-agent-anthropic-claude-haiku-5-5`: precision 1.00, recall
+     1.00, 0 writes. MCP checked from Claude Desktop on 2026-12-18: `check_postings` for B03,
+     13 July 2026 returned the two planted errors, masked.
+   - Open: the agent's p50 latency is 6.2 s against the 4 s target in the spec. Decide on a
+     separate agent target or make the check faster.
 5. **Security and platform** — PII masking, prompt-injection defence, roles, audit log, token
    accounting and limits, web UI in React + TypeScript.
    - Accept: zero PII leaks in tests; none of the 15 attacks succeeds; per-user spend is visible.

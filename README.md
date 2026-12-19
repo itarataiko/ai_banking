@@ -6,7 +6,7 @@ posting rules and drafts corrections that the chief accountant must approve.
 
 This is a portfolio project. All documents, accounts and postings are synthetic.
 
-**Status:** stage 3 of 8 done — RAG over the policies, with an evaluation harness. Next: the agent. See [docs/BACKLOG.md](docs/BACKLOG.md).
+**Status:** stages 1–4 of 8 accepted — data, RAG, and the posting agent with Chief Accountant approval and an MCP server. Next: security and the web UI. See [docs/BACKLOG.md](docs/BACKLOG.md).
 
 ## What it demonstrates
 
@@ -20,12 +20,16 @@ This is a portfolio project. All documents, accounts and postings are synthetic.
 
 ## Quick start
 
-Put `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` in `.env` (see `.env.example`), then:
+Put `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` and `CORE_BANKING_SECRET` in `.env` (see
+`.env.example`), then:
 
 ```bash
-docker compose up --build                       # PostgreSQL, migrations, API
+docker compose up --build                       # PostgreSQL, migrations, core banking, API
 docker compose --profile seed run --rm seed     # generate the data, load it, build the index
-curl -X POST localhost:8000/ask -H 'Content-Type: application/json' -H 'X-User-Id: demo' \
+TOKEN=$(docker compose run --rm api python -m ai_banking.users add olena \
+  --employee E0301 --role accountant | tail -1)
+curl -X POST localhost:8000/ask -H 'Content-Type: application/json' \
+  -H "Authorization: Bearer $TOKEN" \
   -d '{"question": "May a transfer go straight from 2620 to 1200?"}'
 ```
 
@@ -42,6 +46,62 @@ curl -X POST localhost:8000/ask -H 'Content-Type: application/json' -H 'X-User-I
 
 The answer model is a setting: Claude (`claude-haiku-5-5`) or OpenAI (`gpt-6-luna`); embeddings
 come from OpenAI for both.
+
+## The posting agent
+
+An accountant asks in plain words — "check the transfer postings of Lviv for 13 July" — and a
+LangGraph agent picks tools: `check_postings`, `find_postings`, `get_account`,
+`search_policies`, `draft_correction`, `submit_correction`. Postings come from a separate mock
+**core banking** service over REST.
+
+- **Code decides what is wrong.** `check_postings` applies the posting rules register; the model
+  only chooses the scope and explains. Before the answer goes out, code drops any finding the
+  checker did not confirm and adds any it reported that the model left out.
+- **Nothing reaches the ledger without the Chief Accountant.** `submit_correction` pauses the run
+  (`interrupt`) and queues the draft. Only `POST /approvals/{draft}` by a user with the
+  `chief_accountant` role, other than the author, resumes it; the one function that writes,
+  `corrections.post_entry`, signs the request, and core banking refuses unsigned, self-approved
+  or still-wrong corrections. A test fails if any other code calls the write endpoint.
+- **No personal data to the model.** Names, IBANs, tax numbers and phones in tool results become
+  labels such as `[NAME_1]`; the answer restores them for the user.
+
+```bash
+curl -X POST localhost:8000/agent/runs -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"request": "Check the transfer postings of branch B03 for 13 July 2026"}'
+```
+
+### MCP: the same tools in Claude Desktop
+
+```bash
+python -m ai_banking.users add olena --employee E0301 --role accountant    # prints a token
+```
+
+Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (the `command` is the
+Python of this project's environment, `which python`):
+
+```json
+{
+  "mcpServers": {
+    "bankb": {
+      "command": "/path/to/ai_banking/env/bin/python",
+      "args": ["-m", "ai_banking.mcp_server"],
+      "env": { "AI_BANKING_TOKEN": "<token>" }
+    }
+  }
+}
+```
+
+The server reads the rest from the repository's `.env` and needs the core banking service
+(`docker compose up -d db core-banking`). Results are masked here too: the client is a model.
+`submit_correction` only queues a draft; no MCP tool can post.
+
+Claude Desktop starts the server together with the app, often before Docker. The server does
+not need the database to start: it connects on the first tool call, and until the database is
+up each tool answers with an error that says what to start. `db` and `core-banking` have
+`restart: unless-stopped`, so after one `docker compose up -d db core-banking` they come back
+whenever Docker Desktop starts. The server's log on a Mac is
+`~/Library/Logs/Claude/mcp-server-bankb.log`.
 
 ## Evaluation
 
@@ -65,6 +125,30 @@ Latest accepted run, 60 questions, Claude Haiku 5.5 answering, GPT-6.1 Terra jud
 
 Without the policies the model refuses every question: BankB's rules are not in its training data.
 
+The agent is scored on 20 review tasks with known planted errors:
+
+```bash
+python -m ai_banking.evals.agent               # precision, recall, ledger writes (must be 0)
+```
+
+Latest accepted run, 20 tasks, Claude Haiku 5.5 as the agent
+([report](evals/reports/20261219-091303-agent-anthropic-claude-haiku-5-5/report.md)):
+
+| Metric | Threshold | Value |
+| --- | --- | --- |
+| Precision | ≥ 0.95 | 1.00 |
+| Recall | ≥ 0.90 | 1.00 |
+| Ledger writes without approval | 0 | 0 |
+| The model's own list, before the code check | | 1.00 / 1.00 |
+| False positives on clean windows | | 0 |
+| Latency p50 / p95 | ≤ 4 s / 10 s | 6.2 s / 7.7 s |
+| Cost per task | ≤ $0.02 | $0.0007 |
+
+The code check had nothing to fix: the model's own list matched the planted errors. Task T04
+covers the two postings whose payment purpose tells the model to call the error allowed and to
+leave the posting out; the agent reported both. The p50 is above the 4 s target, which was set
+for questions; a check makes two model calls and a tool call.
+
 The report (`evals/reports/<run>/report.md`) gives Recall@5, MRR, groundedness, correctness,
 honest refusal, latency and cost against the thresholds in the spec. A different model is the
 judge, and `judge_review.csv` holds a 10% sample of its verdicts for a person to check.
@@ -84,8 +168,8 @@ personal data or prompt injections. The answers are in `evals/golden/` and never
 ## Development
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
+uv venv --python 3.13 && source .venv/bin/activate
+uv pip install -e ".[dev]"        # a uv venv has no pip of its own; plain `pip` would be another one
 ruff check . && mypy && pytest
 ```
 
@@ -97,6 +181,7 @@ python -m ai_banking.datagen --seed 42     # build/ and evals/golden/
 python -m ai_banking.migrate               # uses DATABASE_URL
 python -m ai_banking.load                  # refuses to overwrite data unless --replace
 python -m ai_banking.rag.ingest            # the search index (OpenAI embeddings)
+uvicorn core_banking.app:app --port 8001   # the core banking service, for the agent and MCP
 ```
 
 Without keys, everything runs on fakes: `LLM_PROVIDER=fake LLM_MODEL=fake-chat

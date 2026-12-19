@@ -49,7 +49,13 @@ src/ai_banking/   the API (FastAPI): main.py builds the app, one module per area
   llm/            the provider interface: OpenAI, Claude, fakes; prices; metering to model_calls
   privacy.py      masking of IBANs, phones and tax numbers before any model call
   rag/            parse, chunk, ingest, hybrid search, rerank, answer with checked citations; /ask
-  evals/          eval runners (python -m ai_banking.evals.rag, .chunking) and the judge
+  agent/          LangGraph agent: tools (shared with MCP), graph with an approval interrupt, API
+  corrections.py  correction drafts, approval and post_entry, the one write to the ledger
+  users.py        users, roles and tokens (python -m ai_banking.users); auth.py checks tokens
+  core_client.py  client for the core banking API (reads, and the signed correction write)
+  mcp_server.py   the agent's tools over MCP (python -m ai_banking.mcp_server)
+  evals/          eval runners (evals.rag, evals.chunking, evals.agent) and the judge
+src/core_banking/ the mock core banking service: ledger REST API, signed corrections only
 data/             sources: chart_of_accounts.csv, posting_rules.toml, policies/*.md
 evals/golden/     labelled questions, agent tasks, attacks and ground truth (never in the DB)
 evals/reports/    eval reports; commit the ones a stage is accepted on
@@ -61,6 +67,14 @@ build/            generated data (git-ignored)
 
 Later stages add: `web/` (React + TypeScript), `core_banking/` (the mock core banking service),
 `infra/` (Terraform for AWS).
+
+## Agent rules
+
+- Only `corrections.post_entry` calls the core banking write endpoint, and only `decide` calls it,
+  after checking the chief accountant role and four eyes. `test_only_post_entry_calls_the_write_
+  endpoint` fails otherwise. Never give the model a tool that writes.
+- Tools return masked data (`privacy.Masker`); the model sees labels, the user sees names.
+- A violation exists only if `ledger.check` says so; the graph's `finish` node enforces it.
 
 ## Model rules
 
@@ -97,6 +111,11 @@ and checks `/health`.
 ## Pitfalls seen in this project
 
 Add one line per mistake that cost time, so it is not repeated.
+
+- COPY keeps file modes: files that are 600 on the host were unreadable to the container's
+  non-root user, and `migrate` saw no migrations at all. The Dockerfile now runs `chmod -R a+rX`.
+- A venv made by uv has no pip, so `pip install` silently uses whatever pip is first on PATH
+  (Anaconda's Python 3.11 here, which cannot install the project). Use `uv pip install`.
 
 - A rule written only in a policy and not in the register is invisible to the checker, so the
   agent's ground truth and the documents disagree. Every checkable rule goes in both places.

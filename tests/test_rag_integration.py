@@ -12,6 +12,7 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
+from ai_banking.auth import current_user
 from ai_banking.evals.rag import RunAborted, load_questions, preflight, run, select, write_report
 from ai_banking.llm.base import LLMError
 from ai_banking.llm.fake import FakeChat, FakeEmbedder, first_source_answer, lenient_judge
@@ -23,6 +24,7 @@ from ai_banking.rag.api import _service
 from ai_banking.rag.ingest import ingest
 from ai_banking.rag.retrieve import IndexMismatchError, search
 from ai_banking.rag.service import RagService
+from ai_banking.users import User
 from tests.conftest import temporary_database
 
 pytestmark = pytest.mark.integration
@@ -85,32 +87,33 @@ def test_ask_returns_cited_answer_masks_pii_and_meters_the_user(indexed_db: str)
     svc = service(indexed_db, db_recorder(indexed_db), chat)
     app = create_app()
     app.dependency_overrides[_service] = lambda: svc
+    app.dependency_overrides[current_user] = lambda: User("olena", "E0301", "accountant")
     client = TestClient(app)
 
-    r = client.post(
-        "/ask",
-        json={"question": "How is a cash deposit to a card account recorded?"},
-        headers={"X-User-Id": "olena"},
-    )
+    r = client.post("/ask", json={"question": "How is a cash deposit to a card account recorded?"})
     assert r.status_code == 200, r.text
     body = r.json()
     assert not body["refused"] and body["citations"][0]["doc_id"].startswith("POL-")
     assert "[POL-" in body["answer"]
 
     r = client.post(
-        "/ask",
-        json={"question": f"Can I send money to {IBAN}?", "as_of": "2026-08-10"},
-        headers={"X-User-Id": "olena"},
+        "/ask", json={"question": f"Can I send money to {IBAN}?", "as_of": "2026-08-10"}
     )
     assert r.status_code == 200
     assert all(IBAN not in system + user for system, user in chat.prompts)
 
-    assert client.post("/ask", json={"question": "Anything?"}).status_code == 422
     with psycopg.connect(indexed_db) as conn:
         purposes = conn.execute(
             "SELECT purpose, count(*) FROM model_calls WHERE user_id = 'olena' GROUP BY 1"
         ).fetchall()
     assert dict(purposes) == {"rag_search": 2, "rag_rerank": 2, "rag_answer": 2}
+
+
+def test_ask_needs_a_valid_token(indexed_db: str) -> None:
+    app = create_app()
+    app.dependency_overrides[_service] = lambda: service(indexed_db)
+    client = TestClient(app)
+    assert client.post("/ask", json={"question": "Anything?"}).status_code == 401
 
 
 def test_eval_runner_writes_a_report_for_baseline_and_rag(indexed_db: str, tmp_path: Path) -> None:

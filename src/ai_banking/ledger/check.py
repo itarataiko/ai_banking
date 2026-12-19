@@ -34,6 +34,9 @@ class Posting:
     counterparty_iban: str
     created_by: str
     approved_by: str
+    # POL-024: a correction is a red reversal of the original plus the correct entry.
+    entry_type: str = "regular"
+    corrects: str = ""
 
 
 @dataclass(frozen=True)
@@ -52,6 +55,9 @@ def _is_present(field: str, value: str) -> bool:
 def check_posting(p: Posting, register: Register) -> list[Violation]:
     op = register.operation(p.operation)
     found: list[Violation] = []
+    if p.entry_type == "reversal":
+        # A red reversal repeats the original's accounts with a negative amount on purpose.
+        return found
 
     if p.debit_account not in op.debit or p.credit_account not in op.credit:
         found.append(

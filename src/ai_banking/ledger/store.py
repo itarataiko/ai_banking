@@ -9,7 +9,7 @@ from ai_banking.ledger.check import Posting
 COLUMNS = (
     "posting_id, posting_date, branch, document_number, operation, debit_account, "
     "credit_account, amount, currency, payment_purpose, counterparty_name, counterparty_iban, "
-    "created_by, approved_by"
+    "created_by, approved_by, entry_type, corrects"
 )
 
 
@@ -42,6 +42,8 @@ def fetch_postings(
             counterparty_iban=str(r[11] or ""),
             created_by=str(r[12]),
             approved_by=str(r[13] or ""),
+            entry_type=str(r[14]),
+            corrects=str(r[15] or ""),
         )
         for r in rows
     ]
