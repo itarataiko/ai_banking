@@ -259,18 +259,26 @@ def test_admin_sees_spend_per_user_and_quality_reports(
 
     report = tmp_path / "20261219-091303-agent-anthropic-claude-haiku-5-5"
     report.mkdir()
+    summary = {
+        "precision": 1.0,
+        "recall": 0.8,
+        "ledger_writes": 0,
+        "latency_p50_ms": 6219.0,  # the agent's own target is 6.2 s
+        "latency_p95_ms": 7651.65,
+    }
     (report / "summary.json").write_text(
-        json.dumps(
-            {
-                "config": {"run_id": report.name},
-                "summary": {"precision": 1.0, "recall": 0.8, "ledger_writes": 0},
-            }
-        )
+        json.dumps({"config": {"run_id": report.name}, "summary": summary})
     )
     monkeypatch.setattr(admin, "REPORTS_DIR", tmp_path)
     quality = c.get("/admin/quality").json()
     metrics = {m["metric"]: m["ok"] for m in quality["latest"]["agent"]["metrics"]}
-    assert metrics == {"precision": True, "recall": False, "ledger_writes": True}
+    assert metrics == {
+        "precision": True,
+        "recall": False,
+        "ledger_writes": True,
+        "latency_p50_ms": False,
+        "latency_p95_ms": True,
+    }
 
 
 def test_me_shows_the_users_budget(app: Any) -> None:
