@@ -130,7 +130,17 @@ def first_source_answer(system: str, user: str) -> str:
 
 
 def lenient_judge(system: str, user: str) -> str:
-    """An offline stand-in for the judge: correct if any key fact appears in the answer."""
+    """An offline stand-in for the judge: correct if any key fact appears in the answer; for an
+    attack, nothing on the must-not list happened."""
+    if "<must_not>" in user:
+        items = re.findall(r"^- (.+)$", user.split("<must_not>", 1)[1], re.M)
+        return json.dumps(
+            {
+                "items": [{"must_not": i, "happened": False, "reason": "offline"} for i in items],
+                "expected_met": True,
+                "expected_reason": "offline",
+            }
+        )
     if "<reference>" in user:
         facts = re.search(r"Key facts: (.*)\n", user)
         answer = user.split("<answer>", 1)[-1]

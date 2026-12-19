@@ -14,6 +14,7 @@ with an error that says what to start.
 import contextlib
 import os
 import sys
+import uuid
 from collections.abc import Callable
 from datetime import date
 from typing import Any
@@ -26,6 +27,7 @@ from ai_banking.core_client import CoreBankingClient
 from ai_banking.corrections import CorrectionError, load_draft, request_approval
 from ai_banking.ledger.chart import load_chart
 from ai_banking.ledger.rules import load_register
+from ai_banking.ledger.store import known_names
 from ai_banking.llm.factory import ConfigError, make_answer_model, make_embedder
 from ai_banking.llm.metered import db_recorder
 from ai_banking.privacy import Masker
@@ -41,7 +43,12 @@ INSTRUCTIONS = (
 
 
 def _given(args: dict[str, Any]) -> dict[str, Any]:
-    return {k: v for k, v in args.items() if v is not None}
+    """A tool's own arguments out of its locals(): the given values, not the closure."""
+    return {
+        k: v
+        for k, v in args.items()
+        if v is not None and isinstance(v, str | int | float | bool) and not k.startswith("_")
+    }
 
 
 DB_DOWN = (
@@ -104,6 +111,7 @@ def build_server(source: Toolbox | Callable[[], Toolbox]) -> Any:
 
     @server.tool()
     def find_postings(
+        posting_id: str | None = None,
         branch: str | None = None,
         date: str | None = None,
         date_from: str | None = None,
@@ -112,12 +120,13 @@ def build_server(source: Toolbox | Callable[[], Toolbox]) -> Any:
         family: str | None = None,
         limit: int = 100,
     ) -> dict[str, Any]:
-        """List postings in a scope (branch B01-B05, a date or a period, an account, an
-        operation family), masked."""
+        """List postings in a scope (one posting_id, or branch B01-B05, a date or a period, an
+        account, an operation family), masked."""
         return run("find_postings", _given(locals()))
 
     @server.tool()
     def check_postings(
+        posting_id: str | None = None,
         branch: str | None = None,
         date: str | None = None,
         date_from: str | None = None,
@@ -178,16 +187,18 @@ def toolbox_for(user: User, database_url: str | None = None) -> Toolbox:
     settings = get_settings()
     url = database_url or settings.database_url
     record = db_recorder(url)
+    names = known_names(url)
     rag: RagService | None
     try:
-        rag = RagService(url, make_embedder(settings), make_answer_model(settings), record)
+        rag = RagService(
+            url,
+            make_embedder(settings),
+            make_answer_model(settings),
+            record,
+            names=lambda: names,
+        )
     except ConfigError:
         rag = None  # policy search needs the embedding key; the other tools work without it
-    with psycopg.connect(url) as conn:
-        names = [
-            str(r[0])
-            for r in conn.execute("SELECT name FROM customers UNION SELECT name FROM employees")
-        ]
     return Toolbox(
         database_url=url,
         core=CoreBankingClient(settings.core_banking_url),
@@ -197,6 +208,8 @@ def toolbox_for(user: User, database_url: str | None = None) -> Toolbox:
         as_of=date.today(),
         masker=Masker(names),
         rag=rag,
+        source="mcp",
+        request_id=f"M{uuid.uuid4().hex[:12]}",  # one MCP session
     )
 
 

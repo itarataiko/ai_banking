@@ -55,6 +55,11 @@ class Settings(BaseSettings):
     core_banking_url: str = "http://localhost:8001"
     core_banking_secret: SecretStr | None = None
 
+    # Limits per user: requests that reach a model per minute, and model tokens per UTC day
+    # (a user's own daily_token_limit in the users table wins).
+    requests_per_minute: int = 10
+    daily_token_limit: int = 300_000
+
 
 @lru_cache
 def get_settings() -> Settings:

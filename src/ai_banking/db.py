@@ -1,8 +1,12 @@
-"""Database access. Stage 1 only needs a liveness check; the pool arrives with real queries."""
+"""Database access: the liveness check and the database dependency of the API."""
 
 from dataclasses import dataclass
+from typing import Annotated
 
 import psycopg
+from fastapi import Depends
+
+from ai_banking.config import get_settings
 
 
 @dataclass(frozen=True)
@@ -23,3 +27,11 @@ async def check_database(database_url: str, connect_timeout_s: int) -> DbStatus:
     except psycopg.Error:
         return DbStatus(reachable=False, pgvector_version=None)
     return DbStatus(reachable=True, pgvector_version=str(row[0]) if row else None)
+
+
+def database_url() -> str:
+    """The database the API works on; tests override this dependency with their own."""
+    return get_settings().database_url
+
+
+Database = Annotated[str, Depends(database_url)]

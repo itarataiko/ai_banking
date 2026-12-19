@@ -18,6 +18,7 @@ from ai_banking.agent.fake import scripted_agent
 from ai_banking.agent.service import AgentService
 from ai_banking.auth import current_user
 from ai_banking.core_client import CoreBankingClient
+from ai_banking.db import database_url
 from ai_banking.llm.fake import FakeChat
 from ai_banking.llm.metered import MemoryRecorder, MeteredChat
 from ai_banking.load import load
@@ -60,10 +61,10 @@ def make_service(
     saver = InMemorySaver()
     chats: list[FakeChat] = []
 
-    def chat_for(user: User) -> MeteredChat:
+    def chat_for(user: User, request_id: str) -> MeteredChat:
         chat = FakeChat(script, model="fake-agent")
         chats.append(chat)
-        return MeteredChat(chat, MemoryRecorder(), user.user_id, "agent")
+        return MeteredChat(chat, MemoryRecorder(), user.user_id, "agent", request_id)
 
     service = AgentService(db, core, chat_for, lambda: nullcontext(saver))
     service.fake_chats = chats  # type: ignore[attr-defined]
@@ -140,6 +141,7 @@ def test_a_correction_waits_for_the_chief_accountant(
     service = make_service(db, core)
     app = create_app()
     app.dependency_overrides[_service] = lambda: service
+    app.dependency_overrides[database_url] = lambda: db
     client = TestClient(app)
     before = corrections_count(db)
 

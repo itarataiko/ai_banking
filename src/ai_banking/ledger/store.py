@@ -1,6 +1,7 @@
 """Read postings back from PostgreSQL as `Posting` objects for the checker."""
 
 from datetime import date
+from functools import lru_cache
 
 import psycopg
 
@@ -47,3 +48,14 @@ def fetch_postings(
         )
         for r in rows
     ]
+
+
+@lru_cache(maxsize=4)
+def known_names(database_url: str) -> tuple[str, ...]:
+    """Customer and employee names, which masking replaces in free text. Read once per process:
+    restart the API after reloading the data."""
+    with psycopg.connect(database_url) as conn:
+        rows = conn.execute(
+            "SELECT name FROM customers UNION SELECT name FROM employees"
+        ).fetchall()
+    return tuple(str(r[0]) for r in rows)

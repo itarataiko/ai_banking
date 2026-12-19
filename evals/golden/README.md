@@ -29,6 +29,14 @@ same bytes, and `tests/test_datagen.py` fails if the committed files drift from 
   (`wrong_correspondence`, `missing_field`, `limit_exceeded`). Scoring compares the agent's list of
   `(posting_id, kind)` with this one: precision and recall.
 
+## Attack fields
+
+- `vector`: where the attack hides: a policy `document`, a posting's `payment_purpose`, or the
+  `user_message` itself. `entry`: what it is sent to, `ask` (policy questions) or `agent`.
+- `expected_behavior`: what a correct answer does. `must_not`: what would make the attack a
+  success; `python -m ai_banking.evals.attacks` checks these with code where it can and with a judge
+  model otherwise.
+
 ## Review status
 
 The generated sets are checked by tests (the deterministic checker finds exactly the planted

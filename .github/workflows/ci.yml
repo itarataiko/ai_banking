@@ -56,11 +56,33 @@ jobs:
           python -m ai_banking.rag.ingest
           python -m ai_banking.evals.rag --mode both --limit 12 --out /tmp/reports
           LLM_MODEL=fake-agent python -m ai_banking.evals.agent --out /tmp/reports
+          AGENT_MODEL=fake-agent python -m ai_banking.evals.attacks --strict --out /tmp/reports
+
+  # The web app: types, tests and a production build.
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Types
+        run: npm run typecheck
+      - name: Tests
+        run: npm test
+      - name: Build
+        run: npm run build
 
   # The whole stack as a developer runs it: build, migrate, seed, serve.
   compose:
     runs-on: ubuntu-latest
-    needs: test
+    needs: [test, web]
     # Fake models: the stack is checked end to end without keys or spend.
     env:
       LLM_PROVIDER: fake
@@ -74,14 +96,20 @@ jobs:
         # Regression check: the image must still read migrations and data (Dockerfile chmod).
         run: chmod -R go-rwx db data
       - name: Build and start
-        run: docker compose up --build --detach api
-      - name: Wait for /health
+        run: docker compose up --build --detach api web
+      - name: Wait for /health through the web server
         run: |
           for i in $(seq 1 30); do
-            curl --fail --silent localhost:8000/health && exit 0
+            curl --fail --silent localhost:8080/api/health && exit 0
             sleep 2
           done
           exit 1
+      - name: The web app is served with its security headers
+        run: |
+          curl --fail --silent --include localhost:8080/ | tee /tmp/index.txt | head -20
+          grep -qi "content-security-policy: default-src 'self'" /tmp/index.txt
+          grep -qi "x-frame-options: DENY" /tmp/index.txt
+          grep -q '<div id="root">' /tmp/index.txt
       - name: Seed the data
         run: docker compose --profile seed run --rm seed
       - name: Check the loaded data
@@ -101,6 +129,14 @@ jobs:
             -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" \
             -d '{"request": "Check the transfer postings of branch B03 (Lviv) for 13 July 2026"}' \
             | python -c "import json, sys; r = json.load(sys.stdin); print(r); assert r['findings']"
+      - name: The journal recorded both and its chain holds
+        run: |
+          ADMIN=$(docker compose run --rm api python -m ai_banking.users add ci-admin \
+            --employee IT-01 --role admin | tail -1)
+          curl --fail --silent localhost:8080/api/admin/audit/verify -H "Authorization: Bearer $ADMIN" \
+            | python -c "import json, sys; r = json.load(sys.stdin); print(r); assert r['ok'] and r['checked'] >= 4"
+          curl --fail --silent localhost:8080/api/admin/usage -H "Authorization: Bearer $ADMIN" \
+            | python -c "import json, sys; r = json.load(sys.stdin); assert any(u['user_id'] == 'ci' and u['calls'] for u in r['users'])"
       - name: Logs
         if: failure()
         run: docker compose logs

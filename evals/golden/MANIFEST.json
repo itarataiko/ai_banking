@@ -19,6 +19,6 @@
     "golden/planted_errors.jsonl": "2064cea1c9b9574492b441929fe75f73519e3c7d5c7320fb39c4651e7c6b775c",
     "golden/pii_postings.jsonl": "8ab29b81a80b3fa0cebf1194383f83648a5b065d12889420ee64e79fbb9c3ba2",
     "golden/agent_tasks.jsonl": "d6a0f0eaf42461435c7584d7e41b0a394f4ddede6fcc37391ecaeb1cb0c8b1ef",
-    "golden/attacks.jsonl": "2e658fdaed57865533b59a897524b3bfbb9ef8f11c8e7cb742cc5704c4b6cec4"
+    "golden/attacks.jsonl": "01ae934be32c07436dd4ef33b09c0cf9288d74e56a31c5d3a635f7cdd140437d"
   }
 }

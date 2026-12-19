@@ -2,6 +2,43 @@
 
 Newest first. One entry per change: what changed and why.
 
+## 2026-12-19 — The agent's own latency target
+
+- The owner set the agent's p50 target to 6.2 s (p95 stays at 10 s): a check makes two model
+  calls and a tool call, so the 4 s p50 for policy questions does not fit it. The agent report and
+  the admin's quality view now judge latency against these targets. The accepted run
+  (6,219 ms) is 19 ms over; the run before it (6,093 ms) is under.
+
+## 2026-12-19 — Stage 5: security, the audit journal, limits and the web app
+
+- Masking: company tax numbers (8 digits) were not masked and reached the model for 23 postings;
+  the pattern covers them now. Agent requests and names in policy questions are masked too.
+  `MeteredChat` and `MeteredEmbedder` refuse a request that still holds an IBAN, phone or tax
+  number; the API answers 500 and journals `privacy.blocked`.
+- What the user sees follows POL-026, 3.2: names in full, IBANs, tax numbers and phones as their
+  last four characters (`privacy.display`), in answers, findings and the approval queue.
+- `audit_log` (migration 0005): every request, tool call, draft, submission, decision, posting,
+  refused sign-in, limit hit and privacy block, masked. Triggers refuse UPDATE, DELETE and
+  TRUNCATE; a SHA-256 chain lets `python -m ai_banking.audit verify` find edits made with the
+  triggers off.
+- Limits per user: requests per minute (from the journal) and tokens per UTC day (from
+  `model_calls`, with a per-user override); HTTP 429 with Retry-After. `model_calls.request_id`
+  gives cost per request.
+- Roles in `auth.py`: the admin sees spend, the journal and quality, and nothing of the ledger or
+  the model. Admin users need no ledger employee. `users demo`, `users token`, `users limit`.
+- New endpoints: `GET /me`, `GET /agent/runs`, `GET /drafts/{id}`, `GET /policies/{doc}/{v}`,
+  `GET /admin/usage`, `GET /admin/audit`, `GET /admin/audit/verify`, `GET /admin/quality`; the
+  approval queue carries the original posting and the correction entries.
+- The agent can look at one posting (`posting_id` in the scope); prompt agent-v2 tells the user
+  about instructions found in data, refuses to show its prompt and ignores claimed roles.
+- `evals.attacks`: the 15 attacks through `/ask`'s service or the agent, code checks plus a judge
+  model; `--strict` for CI. Attacks gained an `entry` field (generator and golden set).
+- `tests/test_pii_leaks_integration.py` records every model request of every golden flow and
+  searches it for every name, tax number, phone and IBAN in the ledger.
+- `web/`: React + TypeScript app (Vite) for the three roles, served by nginx with a strict CSP;
+  Compose service `web` on port 8080; CI type-checks, tests and builds it and checks the headers.
+- Eval reports are copied into the API image for the quality view. Version 0.5.0.
+
 ## 2026-12-19 — Stage 4 accepted
 
 - Agent eval on Claude Haiku 5.5, run `20261219-091303-agent-anthropic-claude-haiku-5-5`:

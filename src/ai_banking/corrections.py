@@ -14,7 +14,8 @@ from typing import Any
 
 import psycopg
 
-from ai_banking.core_client import CoreBankingClient
+from ai_banking import audit
+from ai_banking.core_client import CoreBankingClient, CoreBankingError
 from ai_banking.ledger.check import Posting, check_posting
 from ai_banking.ledger.rules import Register
 from ai_banking.users import User, get_user
@@ -198,6 +199,7 @@ def create_draft(
     author: User,
     note: str,
     on: date,
+    request_id: str | None = None,
 ) -> Draft:
     original = core.posting(posting_id)
     if original.entry_type != "regular":
@@ -228,6 +230,14 @@ def create_draft(
             author.user_id,
         ),
     )
+    audit.record(
+        conn,
+        audit.Actor.of(author),
+        "correction.drafted",
+        draft_id,
+        {"posting_id": posting_id, "entries": 1 + len(entries)},
+        request_id,
+    )
     conn.commit()
     return load_draft(conn, draft_id)
 
@@ -244,6 +254,14 @@ def request_approval(
         "UPDATE correction_drafts SET status = 'pending_approval', thread_id = %s"
         " WHERE draft_id = %s",
         (thread_id, draft_id),
+    )
+    audit.record(
+        conn,
+        audit.Actor.of(user),
+        "correction.submitted",
+        draft_id,
+        {"posting_id": draft.original_posting_id},
+        thread_id,
     )
     conn.commit()
     return load_draft(conn, draft_id)
@@ -276,6 +294,14 @@ def decide(
             " decision_comment = %s WHERE draft_id = %s",
             (approver.user_id, now, comment, draft_id),
         )
+        audit.record(
+            conn,
+            audit.Actor.of(approver),
+            "correction.rejected",
+            draft_id,
+            {"posting_id": draft.original_posting_id, "comment": comment},
+            draft.thread_id,
+        )
         conn.commit()
         return load_draft(conn, draft_id)
     author = get_user(conn, draft.created_by)
@@ -294,11 +320,37 @@ def decide(
             approved_at=now,
         ),
     )
-    posted = post_entry(core, request)
+    try:
+        posted = post_entry(core, request)
+    except CoreBankingError as exc:
+        conn.rollback()
+        audit.record(
+            conn,
+            audit.Actor.of(approver),
+            "correction.post_failed",
+            draft_id,
+            {"posting_id": draft.original_posting_id, "status": exc.status, "why": exc.detail},
+            draft.thread_id,
+        )
+        conn.commit()
+        raise
     conn.execute(
         "UPDATE correction_drafts SET status = 'posted', decided_by = %s, decided_at = %s,"
         " decision_comment = %s, posted_ids = %s WHERE draft_id = %s",
         (approver.user_id, now, comment, posted, draft_id),
+    )
+    audit.record(
+        conn,
+        audit.Actor.of(approver),
+        "correction.approved",
+        draft_id,
+        {
+            "posting_id": draft.original_posting_id,
+            "approval_id": request.approval.approval_id,
+            "posted_ids": posted,
+            "comment": comment,
+        },
+        draft.thread_id,
     )
     conn.commit()
     return load_draft(conn, draft_id)

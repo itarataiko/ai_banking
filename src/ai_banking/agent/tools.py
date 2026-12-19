@@ -2,15 +2,18 @@
 
 Everything a tool returns to a model is masked: names, IBANs, tax numbers and phones become
 labels. Whether a posting breaks a rule is decided here, by `check_postings`, never by a model.
+Every call is written to the audit journal with its arguments and a summary of the result.
 """
 
 import datetime as dt
+import json
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
 import psycopg
 from pydantic import BaseModel, Field
 
+from ai_banking import audit
 from ai_banking.core_client import CoreBankingClient, CoreBankingError
 from ai_banking.corrections import create_draft
 from ai_banking.ledger.chart import ChartEntry
@@ -27,8 +30,10 @@ Family = Literal[
 
 
 class Scope(BaseModel):
-    """Which postings: any combination of branch, one day or a period, account, family."""
+    """Which postings: one posting by id, or any combination of branch, one day or a period,
+    account, family."""
 
+    posting_id: str | None = Field(default=None, pattern=r"^P\d{7}$")
     branch: str | None = Field(default=None, pattern=r"^B0[1-5]$")
     date: dt.date | None = None
     date_from: dt.date | None = None
@@ -143,6 +148,8 @@ class Toolbox:
     rag: RagService | None = None
     # posting_id -> {kind: rule} found by check_postings during this run
     violations: dict[str, dict[str, str]] = field(default_factory=dict)
+    source: str = "agent"  # or "mcp": who called, for the audit journal
+    request_id: str | None = None  # the agent run, so journal rows and model calls line up
 
     def view(self, p: PostingOut) -> dict[str, Any]:
         m = self.masker
@@ -166,6 +173,14 @@ class Toolbox:
         }
 
     def _fetch(self, scope: Scope, limit: int) -> tuple[list[PostingOut], int, bool]:
+        if scope.posting_id:
+            try:
+                one = self.core.posting(scope.posting_id)
+            except CoreBankingError as exc:
+                if exc.status == 404:
+                    return [], 0, False
+                raise
+            return [one], 1, False
         found = self.core.postings(
             branch=scope.branch,
             day=scope.date,
@@ -240,7 +255,10 @@ class Toolbox:
         if self.rag is None:
             return {"error": "policy search is not configured"}
         _, sources, _, _ = self.rag.retrieve(
-            self.masker.text(args.question), args.as_of or self.as_of, self.user.user_id
+            self.masker.text(args.question),
+            args.as_of or self.as_of,
+            self.user.user_id,
+            self.request_id,
         )
         return {
             "clauses": [
@@ -266,12 +284,31 @@ class Toolbox:
                     self.user,
                     args.note,
                     self.as_of,
+                    self.request_id,
                 )
         except (CorrectionError, CoreBankingError) as exc:
             return {"error": str(exc)}
         return {"draft": draft.summary(), "next": "submit_correction if the user asked to submit"}
 
     def run(self, name: str, raw_args: dict[str, Any]) -> dict[str, Any]:
+        result = self._run(name, raw_args)
+        audit.record_to(
+            self.database_url,
+            audit.Actor.of(self.user),
+            f"tool.{name}" if name in ARGS else "tool.unknown",
+            self.request_id or "",
+            {
+                "source": self.source,
+                "arguments": self.masker.text(
+                    json.dumps(raw_args, ensure_ascii=False, default=str)
+                ),
+                "result": result_summary(name, result),
+            },
+            self.request_id,
+        )
+        return result
+
+    def _run(self, name: str, raw_args: dict[str, Any]) -> dict[str, Any]:
         model = ARGS.get(name)
         if model is None or name == "submit_correction":
             return {"error": f"unknown tool {name}"}
@@ -285,3 +322,26 @@ class Toolbox:
         except CoreBankingError as exc:
             return {"error": f"core banking: {exc.detail}"}
         return result
+
+
+def result_summary(name: str, result: dict[str, Any]) -> dict[str, Any]:
+    """What the journal keeps of a tool result: ids and counts, not the postings themselves."""
+    if "error" in result:
+        return {"error": str(result["error"])[:300]}
+    if name == "find_postings":
+        return {
+            "total": result["total"],
+            "posting_ids": [p["posting_id"] for p in result["postings"]][:50],
+        }
+    if name == "check_postings":
+        return {
+            "checked": result["checked"],
+            "violations": [f"{v['posting_id']}:{v['kind']}" for v in result["violations"]],
+        }
+    if name == "get_account":
+        return {"code": result["code"]}
+    if name == "search_policies":
+        return {"clauses": [c["source"] for c in result["clauses"]]}
+    if name == "draft_correction":
+        return {"draft_id": result["draft"]["draft_id"]}
+    return {}

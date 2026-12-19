@@ -14,8 +14,10 @@ RUN pip install .
 # Migrations, the chart of accounts, the posting rules and the policy sources.
 COPY db ./db
 COPY data ./data
+# The evaluation reports, for the admin's quality view.
+COPY evals/reports ./evals/reports
 # COPY keeps the files' modes from the build context; 600 files would be unreadable to `app`.
-RUN chmod -R a+rX /app/db /app/data
+RUN chmod -R a+rX /app/db /app/data /app/evals
 
 RUN useradd --create-home --uid 10001 app
 USER app

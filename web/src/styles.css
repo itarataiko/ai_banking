@@ -1,0 +1,748 @@
+/* BankB accounting assistant.
+   A ledger, not a dashboard: ruled sheets instead of cards, figures in tabular columns, documents
+   set in a serif, and red ink kept for what accountants write in red: reversals and errors. */
+
+:root {
+  --paper: #f5f7f2;
+  --sheet: #fbfcf9;
+  --rule: #d3ddd6;
+  --rule-strong: #a9b8ae;
+  --ink: #1b2733;
+  --ink-2: #56636f;
+  --link: #2b4c7e;
+  --green: #2d6a4f;
+  --green-wash: #e3efe6;
+  --red: #b42318;
+  --red-wash: #f8e6e3;
+  --amber: #8a5a00;
+
+  --sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
+
+  --s-13: 0.8125rem;
+  --s-15: 0.9375rem;
+  --s-18: 1.125rem;
+  --s-22: 1.375rem;
+  --s-28: 1.75rem;
+
+  --gap: 1.5rem;
+  --rail: 15rem;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--s-15);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 620;
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--s-28);
+  font-stretch: 92%;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: var(--s-18);
+}
+
+h3 {
+  font-size: var(--s-15);
+}
+
+p {
+  margin: 0;
+}
+
+a,
+.link {
+  color: var(--link);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- shell ---- */
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--rail) 1fr;
+  min-height: 100%;
+}
+
+.rail {
+  border-right: 1px solid var(--rule-strong);
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--paper);
+}
+
+.wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: var(--s-22);
+  font-stretch: 85%;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.9rem;
+  border-bottom: 3px double var(--rule-strong);
+}
+
+.wordmark small {
+  font-weight: 450;
+  font-size: var(--s-13);
+  color: var(--ink-2);
+  font-stretch: 100%;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.5rem 0.25rem;
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+
+.nav a[aria-current="page"] {
+  font-weight: 650;
+  box-shadow: inset 3px 0 0 var(--ink);
+  padding-left: 0.75rem;
+}
+
+.nav .count {
+  font-size: var(--s-13);
+  color: var(--ink-2);
+}
+
+.who {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: var(--s-13);
+  color: var(--ink-2);
+}
+
+.who strong {
+  color: var(--ink);
+  font-size: var(--s-15);
+}
+
+.main {
+  padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
+  min-width: 0;
+}
+
+.page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.75rem;
+  max-width: 62rem;
+}
+
+.page-head p {
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+
+/* ---- controls ---- */
+
+.button {
+  white-space: nowrap;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--sheet);
+  padding: 0.5rem 1rem;
+  border-radius: 2px;
+  cursor: pointer;
+  font-weight: 560;
+}
+
+.button:hover {
+  background: #2a3a4a;
+}
+
+.button.quiet {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button.quiet:hover {
+  background: var(--sheet);
+}
+
+.button.danger {
+  background: transparent;
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.textlink {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--link);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: var(--s-13);
+  color: var(--ink-2);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="month"],
+input[type="search"],
+select,
+textarea {
+  min-height: 2.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: var(--sheet);
+  padding: 0.5rem 0.6rem;
+  color: var(--ink);
+  font-size: var(--s-15);
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.notice {
+  border-left: 3px solid var(--ink-2);
+  padding: 0.5rem 0.9rem;
+  background: var(--sheet);
+  max-width: 60rem;
+}
+
+.notice.error {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.notice.ok {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.small {
+  font-size: var(--s-13);
+}
+
+/* ---- sheets: ruled areas instead of cards ---- */
+
+.sheet {
+  background: var(--sheet);
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 1.25rem 1.25rem 1.4rem;
+  max-width: 62rem;
+}
+
+.sheet + .sheet {
+  margin-top: 1.5rem;
+}
+
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+/* ---- tables in ledger style ---- */
+
+table.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--s-15);
+}
+
+table.ledger th {
+  text-align: left;
+  font-weight: 560;
+  font-size: var(--s-13);
+  color: var(--ink-2);
+  padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid var(--rule-strong);
+  font-stretch: 90%;
+}
+
+table.ledger td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+table.ledger .num,
+table.ledger th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+table.ledger tfoot td {
+  border-top: 1px solid var(--ink);
+  border-bottom: 3px double var(--ink);
+  font-weight: 620;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* ---- documents ---- */
+
+.prose {
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+.cite {
+  font-family: var(--sans);
+  font-size: var(--s-13);
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  border-radius: 2px;
+  padding: 0.05rem 0.35rem;
+  margin: 0 0.15rem;
+  cursor: pointer;
+  color: var(--link);
+  white-space: nowrap;
+}
+
+.cite[aria-expanded="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--sheet);
+}
+
+.clause {
+  border-left: 2px solid var(--red);
+  padding: 0.25rem 0 0.25rem 1rem;
+  margin-top: 0.9rem;
+}
+
+.clause + .clause {
+  margin-top: 0.9rem;
+}
+
+.clause .prose {
+  font-size: var(--s-15);
+}
+
+/* ---- the journal: the one place red ink speaks ---- */
+
+.journal td.red,
+.red {
+  color: var(--red);
+}
+
+.journal tr.original td {
+  color: var(--ink-2);
+}
+
+.journal .wrong {
+  text-decoration: line-through;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+}
+
+.journal tr.reversal td.num {
+  font-weight: 600;
+}
+
+.journal tbody tr:last-child td {
+  border-bottom: 3px double var(--rule-strong);
+}
+
+/* ---- status words: always text, colour only supports them ---- */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--s-13);
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status.good {
+  color: var(--green);
+}
+
+.status.bad {
+  color: var(--red);
+}
+
+.status.wait {
+  color: var(--amber);
+}
+
+.status.neutral {
+  color: var(--ink-2);
+}
+
+/* ---- meter ---- */
+
+.meter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.meter .track {
+  height: 0.4rem;
+  background: var(--rule);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.meter .fill {
+  height: 100%;
+  background: var(--ink);
+}
+
+.meter.near .fill {
+  background: var(--amber);
+}
+
+/* ---- tabs ---- */
+
+.tabs {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: 1.5rem;
+  max-width: 62rem;
+}
+
+.tabs a {
+  padding: 0.5rem 0;
+  text-decoration: none;
+  color: var(--ink-2);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tabs a[aria-current="page"] {
+  color: var(--ink);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---- layouts ---- */
+
+.ask-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
+  gap: 2rem;
+  align-items: start;
+  max-width: 82rem;
+}
+
+.ask-layout .side {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.qa {
+  padding: 1.1rem 0 1.3rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.qa .question {
+  font-weight: 560;
+}
+
+.review-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: 2rem;
+  align-items: start;
+  max-width: 82rem;
+}
+
+.runs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.runs li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.runs button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0.55rem 0.2rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.runs button[aria-current="true"] {
+  background: var(--sheet);
+  box-shadow: inset 3px 0 0 var(--ink);
+  padding-left: 0.6rem;
+}
+
+.runs .req {
+  font-size: var(--s-13);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.scope {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1.2rem;
+  margin: 0;
+}
+
+.dl dt {
+  color: var(--ink-2);
+  font-size: var(--s-13);
+  padding-top: 0.1rem;
+}
+
+.dl dd {
+  margin: 0;
+}
+
+.decision {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--rule-strong);
+}
+
+.signin {
+  min-height: 100%;
+  display: grid;
+  align-content: center;
+  padding: 2rem clamp(1rem, 8vw, 8rem);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 2.2rem, var(--rule) 2.2rem calc(2.2rem + 1px)),
+    var(--paper);
+}
+
+.signin form {
+  max-width: 28rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--paper);
+  padding: 1.5rem 0;
+}
+
+.signin .wordmark {
+  font-size: var(--s-28);
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart .bar {
+  fill: var(--ink);
+}
+
+.chart .bar.active {
+  fill: var(--link);
+}
+
+.chart .grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.chart text {
+  fill: var(--ink-2);
+  font-size: 11px;
+  font-family: var(--sans);
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--sheet);
+  font-size: var(--s-13);
+  padding: 0.4rem 0.6rem;
+  border-radius: 2px;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.details {
+  font-size: var(--s-13);
+  color: var(--ink-2);
+  word-break: break-word;
+}
+
+.details b {
+  font-weight: 560;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .rail {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--rule-strong);
+    gap: 0.75rem;
+  }
+
+  .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+
+  .nav a {
+    border-bottom: none;
+  }
+
+  .nav a[aria-current="page"] {
+    box-shadow: inset 0 -2px 0 var(--ink);
+    padding-left: 0.25rem;
+  }
+
+  .who {
+    margin-top: 0;
+  }
+
+  .ask-layout,
+  .review-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ask-layout .side {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

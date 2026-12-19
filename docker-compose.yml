@@ -86,6 +86,8 @@ services:
       EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-openai}
       CORE_BANKING_URL: http://core-banking:8001
       CORE_BANKING_SECRET: ${CORE_BANKING_SECRET:-}
+      REQUESTS_PER_MINUTE: ${REQUESTS_PER_MINUTE:-10}
+      DAILY_TOKEN_LIMIT: ${DAILY_TOKEN_LIMIT:-300000}
     ports:
       - "8000:8000"
     depends_on:
@@ -102,6 +104,16 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+  # The web app (React + TypeScript) behind nginx, which passes /api/ to the API:
+  #   http://localhost:8080
+  web:
+    build: ./web
+    ports:
+      - "8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   db-data:

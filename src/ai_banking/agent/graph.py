@@ -76,6 +76,7 @@ class Runtime:
             masker=Masker(self.names, state.get("labels")),
             rag=self.rag,
             violations={k: dict(v) for k, v in (state.get("violations") or {}).items()},
+            request_id=state.get("thread_id"),
         )
 
 
@@ -209,7 +210,7 @@ def build_graph(
                 kept.append(
                     {
                         **f,
-                        "explanation": masker.restore(str(f.get("explanation", ""))),
+                        "explanation": masker.display(str(f.get("explanation", ""))),
                         "source": "agent",
                     }
                 )
@@ -228,7 +229,8 @@ def build_graph(
             if (pid, kind) not in seen
         ]
         if action and action["tool"] == "finish" and action["answer"]:
-            answer = masker.restore(action["answer"])
+            # Names in full; IBANs, tax numbers and phones as their last four (POL-026, 3.2).
+            answer = masker.display(action["answer"])
         else:
             answer = "The run stopped before the agent finished; the findings below come from code."
         final = {

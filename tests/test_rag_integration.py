@@ -13,6 +13,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from ai_banking.auth import current_user
+from ai_banking.db import database_url
 from ai_banking.evals.rag import RunAborted, load_questions, preflight, run, select, write_report
 from ai_banking.llm.base import LLMError
 from ai_banking.llm.fake import FakeChat, FakeEmbedder, first_source_answer, lenient_judge
@@ -87,6 +88,7 @@ def test_ask_returns_cited_answer_masks_pii_and_meters_the_user(indexed_db: str)
     svc = service(indexed_db, db_recorder(indexed_db), chat)
     app = create_app()
     app.dependency_overrides[_service] = lambda: svc
+    app.dependency_overrides[database_url] = lambda: indexed_db
     app.dependency_overrides[current_user] = lambda: User("olena", "E0301", "accountant")
     client = TestClient(app)
 

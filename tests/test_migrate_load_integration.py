@@ -18,7 +18,13 @@ pytestmark = pytest.mark.integration
 
 
 def test_migrations_apply_once(fresh_db: str) -> None:
-    assert migrate(fresh_db) == ["0001_pgvector", "0002_ledger", "0003_rag", "0004_agent"]
+    assert migrate(fresh_db) == [
+        "0001_pgvector",
+        "0002_ledger",
+        "0003_rag",
+        "0004_agent",
+        "0005_security",
+    ]
     assert migrate(fresh_db) == []
 
 

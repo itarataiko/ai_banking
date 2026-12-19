@@ -1,6 +1,6 @@
 name: Eval
 
-# Runs the golden questions against the real models. Needs the repository secrets
+# Runs the golden questions, agent tasks and attacks against the real models. Needs the repository secrets
 # OPENAI_API_KEY and ANTHROPIC_API_KEY; without them the job says so and stops.
 # Pull requests get a quick stratified subset; the nightly run and manual runs use all 60.
 
@@ -63,6 +63,7 @@ jobs:
           AGENT_LIMIT=""
           if [ "${{ github.event_name }}" = "pull_request" ]; then AGENT_LIMIT="--limit 5"; fi
           python -m ai_banking.evals.agent $AGENT_LIMIT
+          python -m ai_banking.evals.attacks
           cat evals/reports/*/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: steps.keys.outputs.skip != 'true'

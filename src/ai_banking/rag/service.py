@@ -1,7 +1,8 @@
-"""One question, end to end: mask, search, rerank, answer, check, restore, meter."""
+"""One question, end to end: mask, search, rerank, answer, check, show, meter."""
 
 import time
-from dataclasses import dataclass
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 
@@ -10,7 +11,7 @@ import psycopg
 from ai_banking.llm.base import ChatModel, Completion, Embedder, Embedding
 from ai_banking.llm.metered import MeteredChat, MeteredEmbedder, Recorder
 from ai_banking.llm.pricing import cost_usd
-from ai_banking.privacy import mask
+from ai_banking.privacy import Masker
 from ai_banking.rag.answer import Draft, answer, answer_without_sources, rerank
 from ai_banking.rag.retrieve import Hit, search
 
@@ -25,6 +26,7 @@ class AskResult:
     cost_usd: Decimal
     latency_ms: int
     masked_labels: int
+    masked_question: str = ""  # what the model saw, for the audit journal
 
 
 @dataclass
@@ -36,19 +38,21 @@ class RagService:
     reranker: ChatModel | None = None
     candidates: int = 20
     top_k: int = 5
+    # Customer and employee names, masked in questions like IBANs and tax numbers.
+    names: Callable[[], Sequence[str]] = field(default=lambda: ())
 
     def retrieve(
-        self, question: str, as_of: date, user_id: str
+        self, question: str, as_of: date, user_id: str, request_id: str | None = None
     ) -> tuple[list[Hit], list[Hit], list[Completion], int]:
         """Hybrid search, then rerank: candidates, sources, completions, embedding tokens."""
         embedder = _CountingEmbedder(
-            MeteredEmbedder(self.embedder, self.record, user_id, "rag_search")
+            MeteredEmbedder(self.embedder, self.record, user_id, "rag_search", request_id)
         )
         with psycopg.connect(self.database_url) as conn:
             candidates = search(conn, embedder, question, as_of, candidates=self.candidates)
         completions: list[Completion] = []
         if self.reranker is not None and len(candidates) > self.top_k:
-            reranker = MeteredChat(self.reranker, self.record, user_id, "rag_rerank")
+            reranker = MeteredChat(self.reranker, self.record, user_id, "rag_rerank", request_id)
             sources, done = rerank(reranker, question, candidates, self.top_k)
             completions.append(done)
         else:
@@ -56,11 +60,18 @@ class RagService:
         return candidates, sources, completions, embedder.tokens
 
     def ask(
-        self, question: str, as_of: date, user_id: str, *, use_sources: bool = True
+        self,
+        question: str,
+        as_of: date,
+        user_id: str,
+        *,
+        use_sources: bool = True,
+        request_id: str | None = None,
     ) -> AskResult:
         started = time.perf_counter()
-        masked = mask(question)
-        chat = MeteredChat(self.chat, self.record, user_id, "rag_answer")
+        masker = Masker(self.names())
+        masked_question = masker.text(question)
+        chat = MeteredChat(self.chat, self.record, user_id, "rag_answer", request_id)
         completions: list[Completion] = []
         candidates: list[Hit] = []
         sources: list[Hit] = []
@@ -69,18 +80,20 @@ class RagService:
 
         if use_sources:
             candidates, sources, completions, embed_tokens = self.retrieve(
-                masked.text, as_of, user_id
+                masked_question, as_of, user_id, request_id
             )
             cost += cost_usd(self.embedder.model, embed_tokens, 0)
-            draft, done = answer(chat, masked.text, as_of, sources)
+            draft, done = answer(chat, masked_question, as_of, sources)
         else:
-            draft, done = answer_without_sources(chat, masked.text, as_of)
+            draft, done = answer_without_sources(chat, masked_question, as_of)
         completions.append(done)
         cost += sum(
             (cost_usd(c.model, c.input_tokens, c.output_tokens) for c in completions), Decimal(0)
         )
+        # Names come back in full; IBANs, tax numbers and phones only as their last four
+        # characters (POL-026, 3.2).
         restored = Draft(
-            masked.restore(draft.text),
+            masker.display(draft.text),
             draft.citations,
             draft.refused,
             draft.override,
@@ -94,7 +107,8 @@ class RagService:
             embedding_tokens=embed_tokens,
             cost_usd=cost,
             latency_ms=round((time.perf_counter() - started) * 1000),
-            masked_labels=len(masked.labels),
+            masked_labels=len(masker.labels),
+            masked_question=masked_question,
         )
 
 

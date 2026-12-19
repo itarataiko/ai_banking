@@ -23,6 +23,8 @@ MONTHS = {date(2026, m, 1).strftime("%B"): m for m in range(1, 13)}
 
 def _scope(request: str) -> dict[str, str]:
     scope: dict[str, str] = {}
+    if m := re.search(r"posting (P\d{7})", request):
+        return {"posting_id": m[1]}
     if m := re.search(r"branch (B0\d)", request):
         scope["branch"] = m[1]
     if m := re.search(r"for (\d{1,2}) (\w+) (\d{4})", request):

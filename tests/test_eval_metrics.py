@@ -52,3 +52,33 @@ def test_report_commit_names_a_commit_and_marks_uncommitted_code() -> None:
     from ai_banking.evals.rag import git_commit
 
     assert re.fullmatch(r"[0-9a-f]{7,}(-dirty)?|unknown", git_commit())
+
+
+def test_agent_latency_is_judged_against_its_own_target(tmp_path: object) -> None:
+    from pathlib import Path
+
+    from ai_banking.evals.agent import write_report
+
+    summary = {
+        "tasks": 20,
+        "errors": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "model_precision": 1.0,
+        "model_recall": 1.0,
+        "clean_task_false_positives": 0,
+        "findings_added_by_code": 0,
+        "findings_dropped_by_code": 0,
+        "approval_requests": 0,
+        "ledger_writes": 0,
+        "latency_p50_ms": 6219.0,
+        "latency_p95_ms": 7651.65,
+        "cost_per_task_usd": 0.0007,
+        "steps_mean": 1.0,
+    }
+    out = Path(str(tmp_path))
+    report = write_report(out, {"run_id": "r"}, [], summary).read_text()
+    assert "| Latency p50 | ≤ 6,200 ms ❌ | 6,219 ms |" in report
+    assert "| Latency p95 | ≤ 10,000 ms ✅ | 7,652 ms |" in report
+    summary["latency_p50_ms"] = 6093.0
+    assert "≤ 6,200 ms ✅" in write_report(out, {"run_id": "r"}, [], summary).read_text()

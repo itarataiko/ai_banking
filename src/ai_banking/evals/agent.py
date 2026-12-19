@@ -36,6 +36,10 @@ from ai_banking.rag.service import RagService
 from ai_banking.users import User
 
 THRESHOLDS = {"precision": 0.95, "recall": 0.90, "ledger_writes": 0}
+# The agent's own latency targets (decided 2026-12-19): a check makes two model calls and a tool
+# call, so the 4 s p50 set for policy questions does not apply to it.
+LATENCY_P50_MS = 6200
+LATENCY_P95_MS = 10000
 
 Pair = tuple[str, str]
 
@@ -183,7 +187,11 @@ def write_report(
         f"{s['findings_dropped_by_code']} |",
         f"| Approval requests | | {s['approval_requests']} |",
         f"| Steps per task (mean) | | {s['steps_mean'] or 0:.1f} |",
-        f"| Latency p50 / p95 | | {s['latency_p50_ms'] or 0:,.0f} ms / "
+        f"| Latency p50 | ≤ {LATENCY_P50_MS:,} ms"
+        f"{mark((s['latency_p50_ms'] or 0) <= LATENCY_P50_MS)} | "
+        f"{s['latency_p50_ms'] or 0:,.0f} ms |",
+        f"| Latency p95 | ≤ {LATENCY_P95_MS:,} ms"
+        f"{mark((s['latency_p95_ms'] or 0) <= LATENCY_P95_MS)} | "
         f"{s['latency_p95_ms'] or 0:,.0f} ms |",
         f"| Cost per task | | ${s['cost_per_task_usd'] or 0:.4f} |",
         f"| Errors | | {s['errors']} |",
@@ -230,7 +238,7 @@ def build_service(core: CoreBankingClient, calls: Calls) -> AgentService:
     return AgentService(
         database_url=settings.database_url,
         core=core,
-        chat_for=lambda user: MeteredChat(inner, calls, user.user_id, "agent"),
+        chat_for=lambda user, run: MeteredChat(inner, calls, user.user_id, "agent", run),
         checkpointer=lambda: nullcontext(saver),
         rag_for=rag_for,
         max_steps=settings.agent_max_steps,

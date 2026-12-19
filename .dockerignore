@@ -4,7 +4,9 @@
 .env
 tests
 docs
-evals
+evals/*
+!evals/reports
+web
 build
 **/__pycache__
 .pytest_cache

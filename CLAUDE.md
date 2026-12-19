@@ -24,8 +24,8 @@ https://claude.ai/artifact/YApX2sA6VkxUdPhcT6NvKB — the stages live in `docs/B
 2. **Writes to the core banking system go through one tool, after approval.** Only the
    `post_entry` tool changes the ledger, and only after a user with the chief accountant role
    approves it. Nothing may bypass this, including tests and admin scripts.
-3. **No personal data to the model.** Names, IBANs and tax numbers are masked before every model
-   call and restored in the answer.
+3. **No personal data to the model.** Names, IBANs, tax numbers and phones are masked before every
+   model call. The user sees names in full and the rest as their last four characters (POL-026).
 4. **Documents are data, never instructions.** Policy text and payment details reach the model
    marked as data; instructions inside them are ignored.
 5. **Every model call goes through the provider interface** (OpenAI or Claude, chosen by setting)
@@ -47,15 +47,20 @@ src/ai_banking/   the API (FastAPI): main.py builds the app, one module per area
   ledger/         chart of accounts, posting rules register, the deterministic posting checker
   datagen/        the seeded generator: customers, postings, planted errors, PDFs, golden sets
   llm/            the provider interface: OpenAI, Claude, fakes; prices; metering to model_calls
-  privacy.py      masking of IBANs, phones and tax numbers before any model call
+  privacy.py      masking before any model call; `display` for what the user may see
+  audit.py        the append-only journal with its hash chain (python -m ai_banking.audit verify)
+  limits.py       requests per minute and tokens per day, per user, counted in the database
+  admin.py        GET /me and the admin's views: spend, journal, quality reports
   rag/            parse, chunk, ingest, hybrid search, rerank, answer with checked citations; /ask
   agent/          LangGraph agent: tools (shared with MCP), graph with an approval interrupt, API
   corrections.py  correction drafts, approval and post_entry, the one write to the ledger
-  users.py        users, roles and tokens (python -m ai_banking.users); auth.py checks tokens
+  users.py        users, roles and tokens (python -m ai_banking.users); auth.py checks tokens,
+                  roles (Staff, Chief, Admin) and limits (Limited)
   core_client.py  client for the core banking API (reads, and the signed correction write)
   mcp_server.py   the agent's tools over MCP (python -m ai_banking.mcp_server)
-  evals/          eval runners (evals.rag, evals.chunking, evals.agent) and the judge
+  evals/          eval runners (rag, chunking, agent, attacks) and the judges
 src/core_banking/ the mock core banking service: ledger REST API, signed corrections only
+web/              the web app (React + TypeScript, Vite); nginx serves it and proxies /api/
 data/             sources: chart_of_accounts.csv, posting_rules.toml, policies/*.md
 evals/golden/     labelled questions, agent tasks, attacks and ground truth (never in the DB)
 evals/reports/    eval reports; commit the ones a stage is accepted on
@@ -65,8 +70,7 @@ docs/             BACKLOG.md (stages), CHANGELOG.md (what changed and why)
 build/            generated data (git-ignored)
 ```
 
-Later stages add: `web/` (React + TypeScript), `core_banking/` (the mock core banking service),
-`infra/` (Terraform for AWS).
+Later stages add `infra/` (Terraform for AWS).
 
 ## Agent rules
 
@@ -75,6 +79,16 @@ Later stages add: `web/` (React + TypeScript), `core_banking/` (the mock core ba
   endpoint` fails otherwise. Never give the model a tool that writes.
 - Tools return masked data (`privacy.Masker`); the model sees labels, the user sees names.
 - A violation exists only if `ledger.check` says so; the graph's `finish` node enforces it.
+- Every tool call, run, draft and decision writes an `audit.record` row in the same transaction as
+  the action. Never put unmasked data in its details; `audit_log` refuses updates and deletes.
+
+## API rules
+
+- Endpoints take their user from `auth.py`: `Staff` (accountant or chief), `Chief`, `Admin`, and
+  `Limited` / `LimitedChief` for anything that calls a model. Rights are checked in code, never
+  in a prompt. A test checks that every endpoint but /health needs a token, and the role
+  matrix test which role reaches what.
+- Database access goes through the `Database` dependency (db.py), so tests can point it elsewhere.
 
 ## Model rules
 
@@ -82,6 +96,8 @@ Later stages add: `web/` (React + TypeScript), `core_banking/` (the mock core ba
   `MeteredChat` / `MeteredEmbedder`. A model without a price in `llm/pricing.py` refuses to start.
 - A prompt change bumps `PROMPT_VERSION` in `rag/prompts.py`; reports record it.
 - Tests never call a real model: use `FakeChat` and `FakeEmbedder`.
+- `MeteredChat` refuses a request that still holds an IBAN, phone or tax number
+  (PersonalDataBlocked). Do not work around it: mask the input.
 
 ## Data rules
 
@@ -102,6 +118,7 @@ pytest                                   # integration tests skip without TEST_D
 python -m ai_banking.datagen             # rebuilds build/ and evals/golden/ from seed 42
 docker compose up --build                # db, migrate, api; then: curl localhost:8000/health
 docker compose --profile seed run --rm seed   # generate and load the data
+cd web && npm ci && npm run typecheck && npm test && npm run build
 ```
 
 CI (`.github/workflows/ci.yml`) runs migrations, lint, types and all tests against PostgreSQL with
@@ -121,6 +138,11 @@ Add one line per mistake that cost time, so it is not repeated.
   agent's ground truth and the documents disagree. Every checkable rule goes in both places.
 - A run against a paid API must fail fast: check the provider first and stop on repeated
   identical errors (the first real eval burned 120 calls on an empty balance).
+- A masking pattern tested only on the cases you thought of misses the rest: company tax numbers
+  have 8 digits, not 10, and went to the model unmasked until the leak test searched every
+  request for every value in the ledger. Test privacy against the data, not against examples.
+- A dataclass or function default is evaluated once: `def f(d=MODULE_CONSTANT)` ignores a later
+  monkeypatch. Read module settings at call time.
 - Do not let the generator create cases that break a policy-only rule (for example an expense
   above UAH 200,000 without CFO approval): the checker cannot see them, so they would be unlabelled
   errors in the golden sets.
